@@ -96,22 +96,19 @@ jobs:
           --no-mock-sdk
           --json
 
-  clawhub:
-    name: ${{ github.event_name == 'pull_request' && 'Dry-run ClawHub package' || 'Publish ClawHub package' }}
-    needs:
-      - release-check
-      - validate
+  dry-run:
+    name: Dry-run ClawHub package
+    needs: validate
+    # validate depends on release-check, which is skipped on pull requests;
+    # without always() that skip would also skip this job.
     if: >-
       always() &&
       needs.validate.result == 'success' &&
-      (github.event_name == 'pull_request' ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'push' && needs.release-check.outputs.changed == 'true'))
+      github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -122,7 +119,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Dry-run package publish
-        if: github.event_name == 'pull_request'
         env:
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
         run: |
@@ -145,8 +141,34 @@ jobs:
             --dry-run \
             --json
 
+  clawhub:
+    name: Publish ClawHub package
+    needs:
+      - release-check
+      - validate
+    if: >-
+      always() &&
+      needs.validate.result == 'success' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'push' && needs.release-check.outputs.changed == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    # The clawhub environment holds CLAWHUB_TOKEN and only deploys from main,
+    # so a workflow pushed on any other branch cannot read the token.
+    environment: clawhub
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
       - name: Configure ClawHub authentication
-        if: github.event_name != 'pull_request'
         env:
           CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
         run: |
@@ -170,7 +192,6 @@ jobs:
           echo "CLAWHUB_MANUAL_OVERRIDE=true" >> "$GITHUB_ENV"
 
       - name: Publish package and wait for publication
-        if: github.event_name != 'pull_request'
         env:
           CHANGELOG: ${{ github.event_name == 'workflow_dispatch' && inputs.changelog || format('Release {0}', needs.release-check.outputs.version) }}
         run: |

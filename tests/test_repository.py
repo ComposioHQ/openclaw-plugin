@@ -58,7 +58,7 @@ class RepositoryBoundaryTests(unittest.TestCase):
     def test_license_is_mit(self) -> None:
         text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("Permission is hereby granted", text)
-        self.assertIn("Copyright (c) 2026 Composio", text)
+        self.assertIn("Copyright (c) 2026 Sampark Inc.", text)
         self.assertEqual(package_manifest()["license"], "MIT")
 
     def test_ci_uses_are_commit_pinned(self) -> None:

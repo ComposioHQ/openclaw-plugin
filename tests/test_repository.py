@@ -1,0 +1,108 @@
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+WORKFLOWS = REPO_ROOT / ".github" / "workflows"
+HOSTED_MCP_URL = "https://connect.composio.dev/mcp"
+
+
+def package_manifest() -> dict[str, object]:
+    return json.loads((REPO_ROOT / "package.json").read_text(encoding="utf-8"))
+
+
+def openclaw_manifest() -> dict[str, object]:
+    return json.loads(
+        (REPO_ROOT / "openclaw.plugin.json").read_text(encoding="utf-8")
+    )
+
+
+def packed_entry(output: str) -> dict[str, object]:
+    # npm 12 keys `npm pack --json` output by package name; earlier versions print a list.
+    payload = json.loads(output)
+    return payload[0] if isinstance(payload, list) else next(iter(payload.values()))
+
+
+class RepositoryBoundaryTests(unittest.TestCase):
+    def test_plugin_declares_the_hosted_mcp_server(self) -> None:
+        manifest = openclaw_manifest()
+        server = manifest["mcpServers"]["composio"]
+
+        self.assertEqual(manifest["id"], "composio")
+        self.assertEqual(list(manifest["mcpServers"]), ["composio"])
+        self.assertEqual(server["url"], HOSTED_MCP_URL)
+        self.assertEqual(server["auth"], "oauth")
+        self.assertEqual(server["transport"], "streamable-http")
+
+    def test_package_stays_a_clawhub_code_plugin(self) -> None:
+        # ClawHub refuses a release whose family differs from the package's
+        # earlier releases, and @composio/composio was published as a code plugin.
+        package = package_manifest()
+        publish = (WORKFLOWS / "plugin-publish.yml").read_text(encoding="utf-8")
+
+        self.assertEqual(package["name"], "@composio/composio")
+        self.assertEqual(package["openclaw"]["extensions"], ["./index.js"])
+        self.assertIn("--family code-plugin", publish)
+        self.assertNotIn("--family bundle-plugin", publish)
+
+    def test_release_versions_match(self) -> None:
+        self.assertEqual(package_manifest()["version"], openclaw_manifest()["version"])
+
+    def test_license_is_mit(self) -> None:
+        text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn("Permission is hereby granted", text)
+        self.assertIn("Copyright (c) 2026 Composio", text)
+        self.assertEqual(package_manifest()["license"], "MIT")
+
+    def test_ci_uses_are_commit_pinned(self) -> None:
+        uses = []
+        for workflow in WORKFLOWS.glob("*.yml"):
+            text = workflow.read_text(encoding="utf-8")
+            uses.extend(re.findall(r"(?m)^\s*-?\s*uses:\s*([^\s]+)", text))
+        self.assertTrue(uses)
+        for use in uses:
+            self.assertRegex(use.rsplit("@", 1)[-1], r"^[0-9a-f]{40}$", use)
+
+    def test_version_bump_guard_covers_the_packaged_surface(self) -> None:
+        script = (REPO_ROOT / "scripts" / "check-version-bump.sh").read_text(
+            encoding="utf-8"
+        )
+        packaged = {path.split("/", 1)[0] for path in package_manifest()["files"]}
+        for path in packaged | {"package.json"}:
+            self.assertIn(path, script)
+
+    def test_pack_contains_only_the_plugin(self) -> None:
+        with tempfile.TemporaryDirectory() as cache:
+            env = os.environ.copy()
+            env["npm_config_cache"] = cache
+            completed = subprocess.run(
+                ["npm", "pack", "--dry-run", "--json"],
+                cwd=REPO_ROOT,
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        actual = {item["path"] for item in packed_entry(completed.stdout)["files"]}
+        self.assertEqual(
+            actual,
+            {
+                "LICENSE",
+                "README.md",
+                "assets/icon.png",
+                "index.js",
+                "openclaw.plugin.json",
+                "package.json",
+            },
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

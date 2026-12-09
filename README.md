@@ -25,11 +25,11 @@ Connect my Notion account and resume the database lookup after I authorize it.
 
 ```bash
 openclaw plugins install clawhub:@composio/composio
-openclaw gateway restart
 ```
 
-The plugin requires OpenClaw 2026.11.10 or newer. It registers no prompt hook,
-so it needs no conversation-access grant.
+A running Gateway loads the plugin as soon as it is installed; otherwise it
+loads at the next start. The plugin requires OpenClaw 2026.11.10 or newer. It
+registers no prompt hook, so it needs no conversation-access grant.
 
 ## Sign in
 
@@ -57,7 +57,6 @@ old conversation-access setting can be removed:
 ```bash
 openclaw plugins update composio
 openclaw config unset plugins.entries.composio.hooks.allowConversationAccess
-openclaw gateway restart
 ```
 
 ## Inspect the installation
@@ -86,10 +85,6 @@ loads with the declared MCP server and no hooks.
 `package.json` is the release-version source; `openclaw.plugin.json` must
 match it. Pull requests fail when packaged files change without a higher
 version, and they run ClawHub's runtime validator and a publish dry-run.
-
-A version bump merged to `main` publishes to ClawHub and creates a matching
-GitHub release. A manual dispatch from `main` is available for release
-recovery with an explicit changelog.
 
 ## License
 

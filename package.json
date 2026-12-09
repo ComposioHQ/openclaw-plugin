@@ -1,0 +1,68 @@
+{
+  "name": "@composio/composio",
+  "version": "0.2.0",
+  "description": "Connect OpenClaw to 1,000+ apps through Composio's hosted MCP server",
+  "author": {
+    "name": "Composio",
+    "url": "https://composio.dev"
+  },
+  "type": "module",
+  "files": [
+    "index.js",
+    "openclaw.plugin.json",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -v"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.11.10"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ],
+    "hostTargets": [
+      "openclaw"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.10",
+      "minGatewayVersion": "2026.11.10"
+    },
+    "install": {
+      "clawhubSpec": "clawhub:@composio/composio",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.11.10"
+    },
+    "release": {
+      "publishToClawHub": true
+    },
+    "build": {
+      "openclawVersion": "2026.11.10",
+      "pluginSdkVersion": "2026.11.10"
+    }
+  },
+  "engines": {
+    "node": ">=24.16.0 <25 || >=26.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ComposioHQ/openclaw-plugin.git"
+  },
+  "homepage": "https://docs.composio.dev/docs/composio-connect",
+  "keywords": [
+    "openclaw",
+    "composio",
+    "integrations",
+    "automation",
+    "mcp"
+  ]
+}

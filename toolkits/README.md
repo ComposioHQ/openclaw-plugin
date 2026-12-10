@@ -37,4 +37,4 @@ python3 scripts/toolkit_plugins.py build --out build/toolkit-plugins
 
 ## Publishing
 
-On every push to `main` that changes the catalog, icons, templates or LICENSE, and once a day, the Toolkit plugins workflow builds the plugins that differ from ClawHub and publishes them in the `clawhub` environment, four at a time. A failed or partial run is completed by the next run or by a manual dispatch from `main`.
+On every push to `main` that changes the catalog, icons, templates or LICENSE, and once a day, the Toolkit plugins workflow builds the plugins that differ from ClawHub. The publish job uploads them in the `clawhub` environment, 16 at a time, without waiting for ClawHub's security scan. A verify job then polls ClawHub until each uploaded version is live, and fails after an hour for any that isn't, with ClawHub's moderation status for each. Runs that publish never overlap, so a run can't re-upload a version that is still being scanned. A failed or partial run is completed by the next run or by a manual dispatch from `main`.

@@ -11,7 +11,7 @@ Subcommands:
 
   check                     check the catalog and icons
   examples                  rewrite the example plugins in toolkits/examples/
-  sync DATA                 add new toolkits from Composio's docs toolkits.json to the catalog
+  sync [DATA]               add new toolkits from Composio's toolkit data to the catalog
   build --out DIR           render every plugin that differs from ClawHub into DIR
   validate --dir DIR ...    run ClawHub's validator on every plugin build wrote into DIR
   publish --dir DIR ...     publish every plugin build wrote into DIR
@@ -57,6 +57,9 @@ MCP_BASE_URL = "https://connect.composio.dev/mcp"
 LOGO_BASE_URL = "https://logos.composio.dev/api"
 REPOSITORY = "ComposioHQ/openclaw-plugin"
 CLAWHUB_PACKAGES_API = "https://clawhub.ai/api/v1/packages"
+# Composio's docs rebuild this from the toolkit catalog every few hours; it has descriptions,
+# managed-auth schemes and Instant support for every toolkit.
+COMPOSIO_TOOLKITS_URL = "https://docs.composio.dev/data/toolkits.json"
 SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)*")
 FIRST_VERSION = "0.1.0"
 # ClawHub CLI commands run this many at a time; a publish waits for ClawHub to finish publication.
@@ -452,9 +455,19 @@ def sentence(text: str) -> str:
     return text if not text or text[-1] in ".!?" else text + "."
 
 
-def sync(data_path: Path, catalog_path: Path = CATALOG, excluded_path: Path = EXCLUDED) -> int:
+def composio_toolkits(data_path: Path | None) -> list[dict[str, Any]]:
+    """Composio's toolkit data, from a downloaded copy or else from the docs site."""
+    if data_path is not None:
+        return read_json(data_path)
+    with urllib.request.urlopen(COMPOSIO_TOOLKITS_URL, timeout=120) as response:
+        return json.load(response)
+
+
+def sync(
+    toolkits: list[dict[str, Any]], catalog_path: Path = CATALOG, excluded_path: Path = EXCLUDED
+) -> int:
     """Add each Composio toolkit with managed auth or Instant access that the catalog lacks."""
-    by_slug = {entry["slug"]: entry for entry in read_json(data_path)}
+    by_slug = {entry["slug"]: entry for entry in toolkits}
     entries = load_entries(catalog_path)
     cataloged = {entry["slug"] for entry in entries}
     known = cataloged | set(load_excluded(excluded_path))
@@ -667,7 +680,9 @@ def main() -> int:
     commands.add_parser("check")
     commands.add_parser("examples")
     sync_parser = commands.add_parser("sync")
-    sync_parser.add_argument("data", type=Path, help="docs.composio.dev/data/toolkits.json, downloaded")
+    sync_parser.add_argument(
+        "data", type=Path, nargs="?", help=f"a downloaded copy of {COMPOSIO_TOOLKITS_URL}; fetched when omitted"
+    )
     build_parser = commands.add_parser("build")
     build_parser.add_argument("--out", type=Path, required=True)
     build_parser.add_argument("--summary", type=Path, help="append the Markdown report here, e.g. $GITHUB_STEP_SUMMARY")
@@ -689,7 +704,7 @@ def main() -> int:
     if args.command == "examples":
         return write_examples()
     if args.command == "sync":
-        return sync(args.data)
+        return sync(composio_toolkits(args.data))
     if args.command == "build":
         return build(args.out, args.summary)
     if args.command == "validate":

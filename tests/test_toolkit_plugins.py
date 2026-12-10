@@ -96,7 +96,7 @@ class SyncTests(unittest.TestCase):
     def test_sync_adds_new_managed_and_instant_toolkits_only(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            catalog, excluded, data = root / "catalog.json", root / "excluded.json", root / "toolkits.json"
+            catalog, excluded = root / "catalog.json", root / "excluded.json"
             catalog.write_text(
                 json.dumps(
                     [{"slug": "gmail", "name": "Gmail", "access": "managed", "category": "inbox-collaboration",
@@ -105,26 +105,21 @@ class SyncTests(unittest.TestCase):
                 encoding="utf-8",
             )
             excluded.write_text(json.dumps([{"slug": "notion", "reason": "OpenClaw has one."}]), encoding="utf-8")
-            data.write_text(
-                json.dumps(
-                    [
-                        {"slug": "gmail", "name": "Gmail", "category": "email", "description": "Email",
-                         "composioManagedAuthSchemes": ["OAUTH2"]},
-                        {"slug": "notion", "name": "Notion", "category": "documents", "description": "Docs",
-                         "composioManagedAuthSchemes": ["OAUTH2"]},
-                        {"slug": "tavily", "name": "Tavily", "category": "web search & research",
-                         "description": "Search the web", "instant": {"supported": True}},
-                        {"slug": "pipedrive", "name": "Pipedrive", "category": "crm", "description": "CRM.",
-                         "managedAuth": True},
-                        {"slug": "weatherbit", "name": "Weatherbit", "category": "places & weather",
-                         "description": "Weather."},
-                    ]
-                ),
-                encoding="utf-8",
-            )
+            toolkits = [
+                {"slug": "gmail", "name": "Gmail", "category": "email", "description": "Email",
+                 "composioManagedAuthSchemes": ["OAUTH2"]},
+                {"slug": "notion", "name": "Notion", "category": "documents", "description": "Docs",
+                 "composioManagedAuthSchemes": ["OAUTH2"]},
+                {"slug": "tavily", "name": "Tavily", "category": "web search & research",
+                 "description": "Search the web", "instant": {"supported": True}},
+                {"slug": "pipedrive", "name": "Pipedrive", "category": "crm", "description": "CRM.",
+                 "managedAuth": True},
+                {"slug": "weatherbit", "name": "Weatherbit", "category": "places & weather",
+                 "description": "Weather."},
+            ]
 
             with contextlib.redirect_stdout(io.StringIO()):
-                toolkit_plugins.sync(data, catalog, excluded)
+                toolkit_plugins.sync(toolkits, catalog, excluded)
 
             entries = {entry["slug"]: entry for entry in json.loads(catalog.read_text(encoding="utf-8"))}
             self.assertEqual(sorted(entries), ["gmail", "pipedrive", "tavily"])

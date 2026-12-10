@@ -28,9 +28,8 @@ python3 scripts/toolkit_plugins.py build --out build/toolkit-plugins
 
 ## Add toolkits
 
-1. Download `https://docs.composio.dev/data/toolkits.json`. It is rebuilt from Composio's toolkit catalog every few hours.
-2. Run `python3 scripts/toolkit_plugins.py sync toolkits.json`. It adds every toolkit with managed auth or Instant access that is not in the catalog or `excluded.json`. Review each new entry's name, category and description.
-3. Fetch the logo of every toolkit that has no icon yet. The logo script needs Inkscape and Pillow; its docstring shows how to run it in a container.
+1. Run `python3 scripts/toolkit_plugins.py sync`. It downloads Composio's toolkit data from `https://docs.composio.dev/data/toolkits.json`, which is rebuilt every few hours, and adds every toolkit with managed auth or Instant access that is not in the catalog or `excluded.json`. Review each new entry's name, category and description.
+2. Fetch the logo of every toolkit that has no icon yet. The logo script needs Inkscape and Pillow; its docstring shows how to run it in a container.
 
    ```bash
    python3 scripts/fetch_toolkit_logo.py

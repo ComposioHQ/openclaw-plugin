@@ -26,7 +26,8 @@ permissions: {}
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  CLAWHUB_VERSION: "0.23.3"
+  # The ClawHub CLI, installed by npm ci from .github/clawhub/package-lock.json.
+  CLAWHUB: .github/clawhub/node_modules/.bin/clawhub
   NODE_VERSION: "24.19.0"
   OPENCLAW_VERSION: "2026.11.10"
 
@@ -84,14 +85,13 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
 
-      - name: Install runtime inspection dependencies
-        run: npm ci --ignore-scripts
+      - name: Install the locked ClawHub CLI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/clawhub
 
       - name: Run official ClawHub runtime validation
         run: >-
-          npx --yes "clawhub@$CLAWHUB_VERSION" package validate .
+          "$CLAWHUB" package validate .
           --out "$RUNNER_TEMP/plugin-inspector-report"
           --openclaw-version "$OPENCLAW_VERSION"
           --runtime
@@ -123,12 +123,15 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
+      - name: Install the locked ClawHub CLI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/clawhub
+
       - name: Dry-run package publish
         env:
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           version="$(node -p "require('./package.json').version")"
-          npx --yes "clawhub@$CLAWHUB_VERSION" package publish . \
+          "$CLAWHUB" package publish . \
             --family code-plugin \
             --name @composio/composio \
             --display-name Composio \
@@ -161,6 +164,10 @@ jobs:
     # The clawhub environment holds CLAWHUB_TOKEN and only deploys from main,
     # so a workflow pushed on any other branch cannot read the token.
     environment: clawhub
+    # One publish at a time, so an older run cannot move `latest` back over a newer release.
+    concurrency:
+      group: clawhub-publish
+      cancel-in-progress: false
     permissions:
       contents: read
       id-token: write
@@ -174,6 +181,9 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the locked ClawHub CLI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/clawhub
 
       - name: Configure ClawHub authentication
         env:
@@ -226,7 +236,7 @@ jobs:
           if [ "${CLAWHUB_MANUAL_OVERRIDE:-}" = "true" ]; then
             args+=(--manual-override-reason "GitHub Actions $GITHUB_EVENT_NAME publish via CLAWHUB_TOKEN")
           fi
-          npx --yes "clawhub@$CLAWHUB_VERSION" "${args[@]}"
+          "$CLAWHUB" "${args[@]}"
 
   github-release:
     name: Create GitHub release

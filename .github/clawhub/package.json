@@ -1,0 +1,11 @@
+{
+  "name": "clawhub-publishing-tool",
+  "private": true,
+  "description": "The ClawHub CLI the workflows use to validate and publish the plugin, installed from package-lock.json with npm ci.",
+  "dependencies": {
+    "clawhub": "0.23.3"
+  },
+  "overrides": {
+    "undici": "7.30.5"
+  }
+}

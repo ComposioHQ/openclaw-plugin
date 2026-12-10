@@ -26,8 +26,9 @@ permissions: {}
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-  CLAWHUB_VERSION: "0.23.3"
-  NODE_VERSION: "24.19.0"
+  # The ClawHub CLI, installed by npm ci from .github/clawhub/package-lock.json.
+  CLAWHUB: .github/clawhub/node_modules/.bin/clawhub
+  NODE_VERSION: "26.15.0"
   OPENCLAW_VERSION: "2026.11.10"
 
 jobs:
@@ -44,6 +45,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 2
 
       - name: Detect package version change
@@ -76,19 +78,20 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
 
-      - name: Install runtime inspection dependencies
-        run: npm ci --ignore-scripts
+      - name: Install the locked ClawHub CLI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/clawhub
 
       - name: Run official ClawHub runtime validation
         run: >-
-          npx --yes "clawhub@$CLAWHUB_VERSION" package validate .
+          "$CLAWHUB" package validate .
           --out "$RUNNER_TEMP/plugin-inspector-report"
           --openclaw-version "$OPENCLAW_VERSION"
           --runtime
@@ -96,38 +99,39 @@ jobs:
           --no-mock-sdk
           --json
 
-  clawhub:
-    name: ${{ github.event_name == 'pull_request' && 'Dry-run ClawHub package' || 'Publish ClawHub package' }}
-    needs:
-      - release-check
-      - validate
+  dry-run:
+    name: Dry-run ClawHub package
+    needs: validate
+    # validate depends on release-check, which is skipped on pull requests;
+    # without always() that skip would also skip this job.
     if: >-
       always() &&
       needs.validate.result == 'success' &&
-      (github.event_name == 'pull_request' ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'push' && needs.release-check.outputs.changed == 'true'))
+      github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
+      - name: Install the locked ClawHub CLI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/clawhub
+
       - name: Dry-run package publish
-        if: github.event_name == 'pull_request'
         env:
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           version="$(node -p "require('./package.json').version")"
-          npx --yes "clawhub@$CLAWHUB_VERSION" package publish . \
+          "$CLAWHUB" package publish . \
             --family code-plugin \
             --name @composio/composio \
             --display-name Composio \
@@ -145,8 +149,43 @@ jobs:
             --dry-run \
             --json
 
+  clawhub:
+    name: Publish ClawHub package
+    needs:
+      - release-check
+      - validate
+    if: >-
+      always() &&
+      needs.validate.result == 'success' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'push' && needs.release-check.outputs.changed == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    # The clawhub environment holds CLAWHUB_TOKEN and only deploys from main,
+    # so a workflow pushed on any other branch cannot read the token.
+    environment: clawhub
+    # One publish at a time, so an older run cannot move `latest` back over a newer release.
+    concurrency:
+      group: clawhub-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the locked ClawHub CLI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/clawhub
+
       - name: Configure ClawHub authentication
-        if: github.event_name != 'pull_request'
         env:
           CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
         run: |
@@ -170,7 +209,6 @@ jobs:
           echo "CLAWHUB_MANUAL_OVERRIDE=true" >> "$GITHUB_ENV"
 
       - name: Publish package and wait for publication
-        if: github.event_name != 'pull_request'
         env:
           CHANGELOG: ${{ github.event_name == 'workflow_dispatch' && inputs.changelog || format('Release {0}', needs.release-check.outputs.version) }}
         run: |
@@ -185,7 +223,7 @@ jobs:
             --changelog "$CHANGELOG"
             --tags latest
             --categories tools
-            --topics composio,integrations,automation,productivity,oauth
+            --topics "composio,integrations,automation,productivity,oauth"
             --host-targets openclaw
             --source-repo "$GITHUB_REPOSITORY"
             --source-commit "$GITHUB_SHA"
@@ -198,7 +236,7 @@ jobs:
           if [ "${CLAWHUB_MANUAL_OVERRIDE:-}" = "true" ]; then
             args+=(--manual-override-reason "GitHub Actions $GITHUB_EVENT_NAME publish via CLAWHUB_TOKEN")
           fi
-          npx --yes "clawhub@$CLAWHUB_VERSION" "${args[@]}"
+          "$CLAWHUB" "${args[@]}"
 
   github-release:
     name: Create GitHub release
@@ -217,8 +255,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ needs.release-check.outputs.version }}
         run: |
+          # Creating a ref fails when it already exists, so the tag is either made here on the
+          # published commit or must already point at it; any lookup error fails the job.
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null; then
+            tag_commit="$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq .sha)"
+            if [ "$tag_commit" != "$GITHUB_SHA" ]; then
+              echo "::error::Tag $TAG points at $tag_commit, not the published commit $GITHUB_SHA."
+              exit 1
+            fi
+          fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $TAG already exists; skipping."
             exit 0
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes

@@ -1,0 +1,3 @@
+# Changes under .github/ (workflows, the locked publishing tool, Dependabot,
+# this file) need a review from one of these owners before they reach main.
+/.github/ @DavidTeju @zqureshi @kaavee315

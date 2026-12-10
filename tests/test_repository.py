@@ -70,6 +70,12 @@ class RepositoryBoundaryTests(unittest.TestCase):
         for use in uses:
             self.assertRegex(use.rsplit("@", 1)[-1], r"^[0-9a-f]{40}$", use)
 
+    def test_workflows_run_only_locked_npm_tools(self) -> None:
+        # npx resolves a tool's dependencies fresh on every run, so a compromised
+        # transitive release would execute next to the publishing credential.
+        for workflow in WORKFLOWS.glob("*.yml"):
+            self.assertNotRegex(workflow.read_text(encoding="utf-8"), r"\bnpx\b", workflow.name)
+
     def test_version_bump_guard_covers_the_packaged_surface(self) -> None:
         script = (REPO_ROOT / "scripts" / "check-version-bump.sh").read_text(
             encoding="utf-8"

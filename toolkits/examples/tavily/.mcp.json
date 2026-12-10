@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "composio-tavily": {
+      "url": "https://connect.composio.dev/mcp/tavily",
+      "description": "Sign in to Composio to use Tavily with Instant or your own Tavily account.",
+      "auth": "oauth",
+      "type": "http"
+    }
+  }
+}

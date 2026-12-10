@@ -30,6 +30,19 @@ class CatalogTests(unittest.TestCase):
             result = toolkit_plugins.check()
         self.assertEqual(result, 0, stderr.getvalue())
 
+    def test_committed_examples_are_what_the_templates_render(self) -> None:
+        expected = toolkit_plugins.example_files()
+        committed = {
+            path.relative_to(toolkit_plugins.EXAMPLES): path.read_bytes()
+            for path in toolkit_plugins.EXAMPLES.rglob("*")
+            if path.is_file()
+        }
+        fix = "run: python3 scripts/toolkit_plugins.py examples"
+        self.assertEqual(sorted(committed), sorted(expected), fix)
+        for path, content in expected.items():
+            with self.subTest(path=str(path)):
+                self.assertEqual(committed[path], content, fix)
+
     def test_each_plugin_serves_its_own_toolkit_from_composio(self) -> None:
         for toolkit in toolkit_plugins.load_catalog():
             with self.subTest(slug=toolkit.slug):

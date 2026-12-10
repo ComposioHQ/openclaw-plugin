@@ -10,6 +10,7 @@ differ from its latest published version gets the next patch version.
 Subcommands:
 
   check                     check the catalog and icons
+  examples                  rewrite the example plugins in toolkits/examples/
   sync DATA                 add new toolkits from Composio's docs toolkits.json to the catalog
   build --out DIR           render every plugin that differs from ClawHub into DIR
   validate --dir DIR ...    run ClawHub's validator on every plugin build wrote into DIR
@@ -22,8 +23,9 @@ import argparse
 import difflib
 import hashlib
 import json
-import re
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -43,6 +45,11 @@ TOOLKITS = REPO_ROOT / "toolkits"
 CATALOG = TOOLKITS / "catalog.json"
 EXCLUDED = TOOLKITS / "excluded.json"
 ICONS = TOOLKITS / "icons"
+# Committed renderings of one managed and one Instant plugin, so readers can see what is published.
+EXAMPLES = TOOLKITS / "examples"
+EXAMPLE_SLUGS = ("gmail", "tavily")
+# Real versions come from ClawHub; the examples carry a placeholder and are never published.
+EXAMPLE_VERSION = "0.0.0"
 LICENSE = REPO_ROOT / "LICENSE"
 
 PACKAGE_SCOPE = "@composio"
@@ -407,6 +414,30 @@ def catalog_problems(catalog: list[Toolkit], excluded: dict[str, str]) -> list[s
     return problems
 
 
+def example_files() -> dict[Path, bytes]:
+    """Every file of the example plugins, keyed by its path under toolkits/examples/."""
+    by_slug = {toolkit.slug: toolkit for toolkit in load_catalog()}
+    return {
+        Path(slug) / relative: content
+        for slug in EXAMPLE_SLUGS
+        for relative, content in rendered_files(by_slug[slug], EXAMPLE_VERSION).items()
+    }
+
+
+def write_files(root: Path, files: dict[Path, bytes] | dict[str, bytes]) -> None:
+    for relative, content in files.items():
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+
+def write_examples() -> int:
+    """Make toolkits/examples/ exactly what the templates render, removing anything they no longer do."""
+    shutil.rmtree(EXAMPLES, ignore_errors=True)
+    write_files(EXAMPLES, example_files())
+    return 0
+
+
 def check(catalog: list[Toolkit] | None = None) -> int:
     """Print the catalog's problems; nonzero when there are any."""
     problems = catalog_problems(catalog if catalog is not None else load_catalog(), load_excluded())
@@ -550,10 +581,7 @@ def build(out: Path, summary: Path | None) -> int:
         return 1
     releases = plan(catalog)
     for release in releases:
-        for relative, content in rendered_files(release.toolkit, release.version).items():
-            path = out / release.toolkit.slug / relative
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content)
+        write_files(out / release.toolkit.slug, rendered_files(release.toolkit, release.version))
     report = summary_markdown(releases, len(catalog))
     if summary:
         with summary.open("a", encoding="utf-8") as handle:
@@ -637,6 +665,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check")
+    commands.add_parser("examples")
     sync_parser = commands.add_parser("sync")
     sync_parser.add_argument("data", type=Path, help="docs.composio.dev/data/toolkits.json, downloaded")
     build_parser = commands.add_parser("build")
@@ -657,6 +686,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "check":
         return check()
+    if args.command == "examples":
+        return write_examples()
     if args.command == "sync":
         return sync(args.data)
     if args.command == "build":

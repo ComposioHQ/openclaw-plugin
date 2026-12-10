@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "airtable",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/airtable."
+  },
+  {
+    "slug": "attio",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/attio."
+  },
+  {
+    "slug": "calendly",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/calendly."
+  },
+  {
+    "slug": "canva",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/canva."
+  },
+  {
+    "slug": "clickup",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/clickup."
+  },
+  {
+    "slug": "dropbox",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/dropbox."
+  },
+  {
+    "slug": "gitlab",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/gitlab."
+  },
+  {
+    "slug": "hugging_face",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/hugging-face."
+  },
+  {
+    "slug": "intercom",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/intercom."
+  },
+  {
+    "slug": "linear",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/linear."
+  },
+  {
+    "slug": "miro",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/miro."
+  },
+  {
+    "slug": "monday",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/monday."
+  },
+  {
+    "slug": "notion",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/notion."
+  },
+  {
+    "slug": "prisma",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/prisma-postgres."
+  },
+  {
+    "slug": "sentry",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/sentry."
+  },
+  {
+    "slug": "square",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/square."
+  },
+  {
+    "slug": "stripe",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/stripe."
+  },
+  {
+    "slug": "supabase",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/supabase."
+  },
+  {
+    "slug": "todoist",
+    "reason": "OpenClaw publishes its own plugin, @openclaw/todoist."
+  }
+]

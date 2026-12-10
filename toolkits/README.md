@@ -1,0 +1,32 @@
+# Toolkit plugins
+
+Composio publishes one ClawHub plugin per toolkit, `@composio/<toolkit slug>`, so OpenClaw users can add a single app. A plugin has no code: it declares one MCP server, Composio's hosted endpoint for that toolkit, `https://connect.composio.dev/mcp/<slug>`, which the user signs in to with OAuth.
+
+A toolkit is in the catalog for one of two reasons:
+
+- **managed:** Composio manages the toolkit's OAuth app, so the user connects their own account without setting anything up.
+- **instant:** Composio can run the toolkit's Instant tools on its own provider account, paid from the user's Composio credits. The user can still connect their own account for the other tools or their own plan, and it then takes over.
+
+## Files
+
+- **`catalog.json`:** one entry per published plugin: slug, display name, access type, ClawHub category, Composio's description of the toolkit, and the trademark owner when the plugin's NOTICE should name one.
+- **`excluded.json`:** toolkits that qualify but are not published, each with the reason.
+- **`icons/`:** each toolkit's logo as Composio serves it (`<slug>.svg`) and the 512 px icon rendered from it (`<slug>.png`).
+
+The plugin folders themselves are not committed. `scripts/toolkit_plugins.py build` renders them, and versions come from ClawHub: a plugin whose rendered files differ from its latest published version gets the next patch version, and a new plugin starts at 0.1.0.
+
+## Change plugins
+
+Edit the catalog, or the templates in `scripts/toolkit_plugins.py`, and run `npm test`.
+
+To see the result locally:
+
+```bash
+python3 scripts/toolkit_plugins.py build --out build/toolkit-plugins
+```
+
+## Add toolkits
+
+1. Download `https://docs.composio.dev/data/toolkits.json`. It is rebuilt from Composio's toolkit catalog every few hours.
+2. Run `python3 scripts/toolkit_plugins.py sync toolkits.json`. It adds every toolkit with managed auth or Instant access that is not in the catalog or `excluded.json`. Review each new entry's name, category and description.
+3. Add each new toolkit's logo to `icons/`: `<slug>.svg` from `https://logos.composio.dev/api/<slug>`, and `<slug>.png`, a 512 px square icon rendered from it.

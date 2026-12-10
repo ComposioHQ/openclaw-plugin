@@ -4,8 +4,16 @@
     "reason": "OpenClaw publishes its own plugin, @openclaw/airtable."
   },
   {
+    "slug": "anchor_browser",
+    "reason": "Instant access is limited to named Composio orgs (LaunchDarkly flag limitedInstantToolkitAccess)."
+  },
+  {
     "slug": "attio",
     "reason": "OpenClaw publishes its own plugin, @openclaw/attio."
+  },
+  {
+    "slug": "browserbase_tool",
+    "reason": "Instant access is limited to named Composio orgs (LaunchDarkly flag limitedInstantToolkitAccess)."
   },
   {
     "slug": "calendly",
@@ -34,6 +42,10 @@
   {
     "slug": "intercom",
     "reason": "OpenClaw publishes its own plugin, @openclaw/intercom."
+  },
+  {
+    "slug": "kernel",
+    "reason": "Instant access is limited to named Composio orgs (LaunchDarkly flag limitedInstantToolkitAccess)."
   },
   {
     "slug": "linear",

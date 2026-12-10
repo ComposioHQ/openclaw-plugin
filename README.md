@@ -39,8 +39,10 @@ registers itself with Composio, opens Composio's sign-in page, and keeps the
 credential on the Gateway. The plugin never sees a token.
 
 A Gateway administrator signs in from the plugin's page: open **Composio**
-under **Plugins** and select **Sign in** under **Accounts**. To sign in from a
-terminal, see OpenClaw's [MCP documentation](https://docs.openclaw.ai/cli/mcp).
+under **Plugins** and select **Sign in** under **Accounts**. OpenClaw allows
+this sign-in only from Settings opened on the Gateway's own machine or over
+HTTPS. `openclaw mcp login` covers only servers in `mcp.servers`, not a
+plugin's server.
 
 Composio is one account for the whole Gateway. Once signed in, agents get
 Composio's tools for finding tools, checking app connections, and running

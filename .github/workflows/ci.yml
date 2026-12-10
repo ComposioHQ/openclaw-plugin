@@ -58,7 +58,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Validate scripts
-        run: bash -n scripts/verify.sh scripts/check-version-bump.sh
+        run: bash -n scripts/verify.sh scripts/check-version-bump.sh scripts/configure-clawhub-auth.sh
 
       - name: Run repository contracts
         run: npm test

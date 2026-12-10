@@ -17,7 +17,7 @@ The plugin folders themselves are not committed. `scripts/toolkit_plugins.py bui
 
 ## Change plugins
 
-Edit the catalog, or the templates in `scripts/toolkit_plugins.py`, and run `npm test`.
+Edit the catalog, or the templates in `scripts/toolkit_plugins.py`, and run `npm test`. On the pull request, the Toolkit plugins check lists the plugins a merge would publish, with a sample README diff, and runs ClawHub's validator on each of them.
 
 To see the result locally:
 
@@ -34,3 +34,7 @@ python3 scripts/toolkit_plugins.py build --out build/toolkit-plugins
    ```bash
    python3 scripts/fetch_toolkit_logo.py
    ```
+
+## Publishing
+
+On every push to `main` that changes the catalog, icons, templates or LICENSE, and once a day, the Toolkit plugins workflow builds the plugins that differ from ClawHub and publishes them in the `clawhub` environment, four at a time. A failed or partial run is completed by the next run or by a manual dispatch from `main`.

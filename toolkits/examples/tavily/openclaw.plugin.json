@@ -1,0 +1,22 @@
+{
+  "id": "composio-tavily",
+  "name": "Tavily (powered by Composio)",
+  "version": "0.0.0",
+  "description": "Use Tavily in OpenClaw. Start right away with Composio Instant, or connect your own Tavily account.",
+  "categories": [
+    "research"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "mcpServers": {
+    "composio-tavily": {
+      "url": "https://connect.composio.dev/mcp/tavily",
+      "description": "Sign in to Composio to use Tavily with Instant or your own Tavily account.",
+      "auth": "oauth",
+      "transport": "streamable-http"
+    }
+  }
+}

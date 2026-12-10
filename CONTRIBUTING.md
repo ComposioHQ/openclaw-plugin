@@ -20,3 +20,10 @@ loads with the declared MCP server and no hooks.
 match it. Pull requests fail when packaged files change without a higher
 version, and they run ClawHub's runtime validator and a publish dry-run. A
 version bump merged to `main` publishes that version to ClawHub.
+
+## Toolkit plugins
+
+`toolkits/` holds the catalog and logos for Composio's per-toolkit ClawHub
+plugins, such as `@composio/gmail`, which CI builds and publishes. See
+[toolkits/README.md](toolkits/README.md) for how to change, add and publish
+them.

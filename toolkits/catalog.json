@@ -1,0 +1,1698 @@
+[
+  {
+    "slug": "accu_weather",
+    "name": "AccuWeather",
+    "access": "instant",
+    "category": "web",
+    "about": "AccuWeather provides global current conditions, forecasts, alerts, MinuteCast precipitation forecasts, and lightning data."
+  },
+  {
+    "slug": "agent_mail",
+    "name": "Agent Mail",
+    "access": "instant",
+    "category": "inbox-collaboration",
+    "about": "AgentMail provides programmable email inboxes, messages, drafts, domains, webhooks, and related infrastructure for AI agents."
+  },
+  {
+    "slug": "ahrefs",
+    "name": "Ahrefs",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Ahrefs is an SEO and marketing platform offering site audits, keyword research, content analysis, and competitive insights to improve search rankings and drive organic traffic."
+  },
+  {
+    "slug": "aircall",
+    "name": "Aircall",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Aircall is a cloud-based phone and call-center platform. This toolkit manages users, teams, phone numbers, calls, contacts, and tags on a single Aircall company account via the Public API."
+  },
+  {
+    "slug": "akta",
+    "name": "Akta",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "akta.pro provides structured company data with deep private-company coverage, company discovery, real-time and historical news, business-event signals and alternative data for AI agents and data products. Built for financial-services platforms, PE/VC and investment teams, consulting and research workflows, GTM and revenue-intelligence products, and agent routers. Use it to enrich companies, build lists and market maps, monitor company or industry news, surface GTM and buying signals from events such as funding, M&A, leadership changes, hiring, launches and partnerships, and analyze headcount, jobs, website traffic, social activity, employee reviews and product reviews. Responses are structured, entity-resolved and compact for reliable agent routing and workflow automation."
+  },
+  {
+    "slug": "alpha_vantage",
+    "name": "Alpha Vantage",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "Alpha Vantage provides free APIs for real-time and historical financial data, including stock time series, technical indicators, and more."
+  },
+  {
+    "slug": "apaleo",
+    "name": "Apaleo",
+    "access": "managed",
+    "category": "other",
+    "about": "Apaleo is a cloud-based property management platform handling reservations, billing, and daily operations for hospitality businesses."
+  },
+  {
+    "slug": "api_ninjas",
+    "name": "API Ninjas",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "API Ninjas offers over 120 unique APIs across various categories, enabling developers to build real applications with real data."
+  },
+  {
+    "slug": "api_sports",
+    "name": "API-Sports",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "API-Sports provides comprehensive sports data APIs covering over 2,000 competitions with more than 15 years of historical data, offering real-time updates and easy integration for developers."
+  },
+  {
+    "slug": "apify",
+    "name": "Apify",
+    "access": "instant",
+    "category": "web",
+    "about": "Apify is a platform for building, deploying, and managing web scraping and automation tools, known as Actors."
+  },
+  {
+    "slug": "apollo",
+    "name": "Apollo",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Apollo provides CRM and lead generation capabilities, helping businesses discover contacts, manage outreach, and track sales pipelines for consistent customer relationship development."
+  },
+  {
+    "slug": "artificial_analysis",
+    "name": "Artificial Analysis",
+    "access": "instant",
+    "category": "research",
+    "about": "Artificial Analysis provides independent benchmarks and analysis of AI models and API providers — intelligence, coding and math indices, pricing, latency and throughput performance, plus arena rankings for image, video, speech and music models."
+  },
+  {
+    "slug": "asana",
+    "name": "Asana",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Tool to help teams organize, track, and manage their work."
+  },
+  {
+    "slug": "basecamp",
+    "name": "Basecamp",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Project management and team collaboration tool by 37signals."
+  },
+  {
+    "slug": "bfl",
+    "name": "Black Forest Labs",
+    "access": "instant",
+    "category": "media",
+    "about": "Black Forest Labs provides hosted FLUX models for generating and editing images and videos, polling asynchronous results, managing fine-tunes, and checking project credits."
+  },
+  {
+    "slug": "bitbucket",
+    "name": "Bitbucket",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "Bitbucket is a Git-based code hosting and collaboration platform supporting private and public repositories, enabling teams to manage and review code through pull requests and integrations.",
+    "trademarkOwner": "Atlassian"
+  },
+  {
+    "slug": "blackbaud",
+    "name": "Blackbaud",
+    "access": "managed",
+    "category": "other",
+    "about": "Blackbaud offers cloud-based software for nonprofits, schools, and healthcare institutions, supporting fundraising, financial management, and donor engagement in mission-driven organizations."
+  },
+  {
+    "slug": "boldsign",
+    "name": "Boldsign",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "BoldSign delivers eSignature solutions, letting organizations create, send, and manage legally binding documents through streamlined digital signing workflows."
+  },
+  {
+    "slug": "box",
+    "name": "Box",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Box is a cloud content management platform for secure file storage, sharing, collaboration, and governance."
+  },
+  {
+    "slug": "brightdata",
+    "name": "Bright Data",
+    "access": "instant",
+    "category": "web",
+    "about": "Bright Data provides the world's #1 web data platform with Web Unlocker for bypassing anti-bot systems, SERP API for search engine data, and pre-made scrapers for popular websites. Collect any web data at scale."
+  },
+  {
+    "slug": "cal",
+    "name": "Cal",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Cal simplifies meeting coordination by providing shareable booking pages, calendar syncing, and availability management to streamline the scheduling process."
+  },
+  {
+    "slug": "capsule_crm",
+    "name": "Capsule CRM",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Capsule CRM is a simple yet powerful CRM platform designed to help businesses manage customer relationships, sales pipelines, and tasks efficiently."
+  },
+  {
+    "slug": "carsxe",
+    "name": "CarsXE",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "CarsXE provides vehicle data APIs for VIN specifications, recalls, license plate decoding, market values, history, images, recognition, and related automotive lookups."
+  },
+  {
+    "slug": "clay",
+    "name": "Clay",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Clay is a go-to-market data enrichment and workflow automation platform for searching people and companies, running routines, and querying workspace tables."
+  },
+  {
+    "slug": "cloro",
+    "name": "Cloro",
+    "access": "instant",
+    "category": "web",
+    "about": "Cloro provides structured data from Google Search and leading AI assistants, with synchronous extraction and asynchronous task APIs."
+  },
+  {
+    "slug": "cloudflare_api_key",
+    "name": "Cloudflare",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "Cloudflare provides a suite of services to enhance the security, performance, and reliability of websites and applications."
+  },
+  {
+    "slug": "coingecko",
+    "name": "CoinGecko",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "CoinGecko provides cryptocurrency prices, market data, metadata, exchange data, NFTs, and onchain data through its Demo and paid Pro REST APIs."
+  },
+  {
+    "slug": "companyenrich",
+    "name": "CompanyEnrich",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "CompanyEnrich provides instant company data enrichment, search, and similar company discovery through API endpoints."
+  },
+  {
+    "slug": "confluence",
+    "name": "Confluence",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "A tool for team collaboration and knowledge management.",
+    "trademarkOwner": "Atlassian"
+  },
+  {
+    "slug": "contactout",
+    "name": "ContactOut",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "ContactOut provides professional profile enrichment, contact discovery, people and company search, email verification, usage reporting, and campaign management APIs."
+  },
+  {
+    "slug": "contentful",
+    "name": "Contentful",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "Contentful is a headless CMS allowing developers to create, manage, and distribute content across multiple channels and devices with an API-first approach."
+  },
+  {
+    "slug": "context_dev",
+    "name": "Context.dev",
+    "access": "instant",
+    "category": "web",
+    "about": "Context.dev provides web scraping, extraction, brand intelligence, monitoring, and structured web data APIs for AI applications."
+  },
+  {
+    "slug": "crowdin",
+    "name": "Crowdin",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "Crowdin is a localization management platform that streamlines the translation process, offering tools for collaboration, content centralization, and workflow automation."
+  },
+  {
+    "slug": "dart",
+    "name": "Dart",
+    "access": "managed",
+    "category": "productivity",
+    "about": "The ultimate AI project management tool."
+  },
+  {
+    "slug": "dataforseo",
+    "name": "DataForSEO",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "SEO data and analytics platform providing SERP data, backlinks, keywords, and competitive intelligence."
+  },
+  {
+    "slug": "daytona",
+    "name": "Daytona",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "Daytona provides secure, isolated sandboxes for running AI-generated code. Create and manage sandboxes, run commands and long-running sessions, work with files and Git inside a sandbox, and manage snapshots, volumes, regions and organization settings."
+  },
+  {
+    "slug": "deepgram",
+    "name": "Deepgram",
+    "access": "instant",
+    "category": "media",
+    "about": "Deepgram provides AI-powered speech recognition and understanding services, offering APIs for real-time and pre-recorded audio transcription, text-to-speech, and audio intelligence."
+  },
+  {
+    "slug": "deepseek",
+    "name": "DeepSeek",
+    "access": "instant",
+    "category": "research",
+    "about": "DeepSeek provides a range of AI products and services, including a chatbot, a search engine, and a language model."
+  },
+  {
+    "slug": "dialpad",
+    "name": "Dialpad",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Dialpad is a cloud-based business phone system and contact center platform that enables voice, video, messages and meetings across your existing devices."
+  },
+  {
+    "slug": "discord",
+    "name": "Discord",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "An instant messaging and VoIP social platform."
+  },
+  {
+    "slug": "discordbot",
+    "name": "Discord Bot",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Discordbot refers to automated programs on Discord servers, performing tasks like moderation, music playback, and user engagement to enhance community interactions."
+  },
+  {
+    "slug": "dub",
+    "name": "Dub",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Short link management platform with analytics and API for creating, managing, and tracking branded short links."
+  },
+  {
+    "slug": "dynamics365",
+    "name": "Dynamics 365",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Dynamics 365 from Microsoft combines CRM, ERP, and productivity apps to streamline sales, marketing, customer service, and operations in one integrated platform.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "access": "instant",
+    "category": "media",
+    "about": "Create natural AI voices instantly in any language - perfect for video creators, developers, and businesses."
+  },
+  {
+    "slug": "eodhd_apis",
+    "name": "EODHD APIs",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "EODHD APIs provide comprehensive financial data, including historical stock market data, live stock prices, fundamental data, and more, accessible via REST and WebSocket APIs."
+  },
+  {
+    "slug": "etherscan",
+    "name": "Etherscan",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "Etherscan API V2 provides multichain access to account balances, transactions, token activity, contracts, logs, gas data, and blocks."
+  },
+  {
+    "slug": "eventbrite",
+    "name": "Eventbrite",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Eventbrite enables organizers to plan, promote, and manage events, selling tickets and providing attendee tools for conferences, concerts, and gatherings."
+  },
+  {
+    "slug": "exa",
+    "name": "Exa",
+    "access": "instant",
+    "category": "research",
+    "about": "Exa focuses on data extraction and search, helping teams gather, analyze, and visualize information from websites, APIs, or internal databases."
+  },
+  {
+    "slug": "excel",
+    "name": "Excel",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Microsoft Excel is a powerful spreadsheet application for data analysis, calculations, and visualization, enabling users to organize and process data with formulas, charts, and pivot tables.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "exist",
+    "name": "Exist",
+    "access": "managed",
+    "category": "data-analytics",
+    "about": "Exist is a personal analytics app that combines data from various services to help users understand and improve their lives."
+  },
+  {
+    "slug": "facebook",
+    "name": "Facebook",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Facebook is a social media and advertising platform used by individuals and businesses to connect, share content, and promote products or services. Only supports Facebook Pages, not Facebook Personal accounts.",
+    "trademarkOwner": "Meta Platforms, Inc."
+  },
+  {
+    "slug": "fal_ai",
+    "name": "Fal.ai",
+    "access": "instant",
+    "category": "media",
+    "about": "The generative media platform for developers with 600+ AI models for image, video, voice, and audio generation."
+  },
+  {
+    "slug": "fathom",
+    "name": "Fathom",
+    "access": "managed",
+    "category": "productivity",
+    "about": "AI meeting assistant that records, transcribes, and summarizes meetings."
+  },
+  {
+    "slug": "fiber",
+    "name": "Fiber",
+    "access": "instant",
+    "category": "other",
+    "about": "Fiber provides AI-powered people and company search, enrichment, contact discovery, and data validation APIs."
+  },
+  {
+    "slug": "figma",
+    "name": "Figma",
+    "access": "managed",
+    "category": "media",
+    "about": "A collaborative interface design tool."
+  },
+  {
+    "slug": "finnhub",
+    "name": "Finnhub",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "Finnhub provides real-time market data, company fundamentals, financial news, economic data, and securities reference information."
+  },
+  {
+    "slug": "firecrawl",
+    "name": "Firecrawl",
+    "access": "instant",
+    "category": "web",
+    "about": "Firecrawl automates web crawling and data extraction, enabling organizations to gather content, index sites, and gain insights from online sources at scale."
+  },
+  {
+    "slug": "fish_audio",
+    "name": "Fish Audio",
+    "access": "instant",
+    "category": "media",
+    "about": "Fish Audio provides speech synthesis, transcription, voice cloning, and conversational voice-agent APIs."
+  },
+  {
+    "slug": "freeagent",
+    "name": "Freeagent",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Cloud-based accounting software for freelancers and small businesses."
+  },
+  {
+    "slug": "freshbooks",
+    "name": "FreshBooks",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "FreshBooks is a cloud-based accounting software service designed for small and medium-sized businesses, offering features like invoicing, expense tracking, and time management."
+  },
+  {
+    "slug": "gemini",
+    "name": "Gemini",
+    "access": "instant",
+    "category": "research",
+    "about": "Comprehensive Gemini integration supporting Gemini Omni video generation, Gemini Flash text generation (Nano Banana), chat completions, and multimodal AI capabilities via the Google Gemini API.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "getanyapi",
+    "name": "GetAnyAPI",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "GetAnyAPI is an independent API aggregation marketplace at getanyapi.com for discovering and running normalized data APIs. It is not officially affiliated with the source platforms whose public data may be available through its marketplace."
+  },
+  {
+    "slug": "github",
+    "name": "GitHub",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "GitHub is a code hosting platform for version control and collaboration, offering Git-based repository management, issue tracking, and continuous integration features.",
+    "trademarkOwner": "GitHub, Inc."
+  },
+  {
+    "slug": "gmail",
+    "name": "Gmail",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Gmail is Google’s email service, featuring spam protection, search functions, and seamless integration with other G Suite apps for productivity.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "gong",
+    "name": "Gong",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Gong is a platform for video meetings, call recording, and team collaboration."
+  },
+  {
+    "slug": "google_adsense",
+    "name": "Google AdSense",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Google AdSense enables publishers to manage ad inventory, channels, sites, policy issues, payments, and performance reports.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "google_analytics",
+    "name": "Google Analytics",
+    "access": "managed",
+    "category": "data-analytics",
+    "about": "Google Analytics tracks and reports website traffic, user behavior, and conversion data, enabling marketers to optimize online performance and customer journeys.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "google_business_profile",
+    "name": "Google Business Profile",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Manage Google Business Profile accounts, locations, reviews, media, posts, performance, and verification workflows.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "google_classroom",
+    "name": "Google Classroom",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Google Classroom is a free web service developed by Google for schools that aims to simplify creating, distributing, and grading assignments.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "google_maps",
+    "name": "Google Maps",
+    "access": "managed",
+    "category": "web",
+    "about": "Integrate Google Maps to access location data, geocoding, directions, and mapping services in your application.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "google_search_console",
+    "name": "Google Search Console",
+    "access": "managed",
+    "category": "data-analytics",
+    "about": "Google Search Console provides tools to monitor, maintain, and troubleshoot your site's presence in Google Search results.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googleads",
+    "name": "Google Ads",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Google Ads, is an online advertising platform developed by Google, where advertisers bid to display brief advertisements, service offerings, product listings, and videos to web users.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googlebigquery",
+    "name": "Google BigQuery",
+    "access": "managed",
+    "category": "data-analytics",
+    "about": "Google BigQuery is a fully managed data warehouse for large-scale data analytics, offering fast SQL queries and machine learning capabilities on massive datasets.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googlecalendar",
+    "name": "Google Calendar",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Google Calendar is a time management tool providing scheduling features, event reminders, and integration with email and other apps for streamlined organization.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googledocs",
+    "name": "Google Docs",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Google Docs is a cloud-based word processor with real-time collaboration, version history, and integration with other Google Workspace apps.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googledrive",
+    "name": "Google Drive",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Google Drive is a cloud storage solution for uploading, sharing, and collaborating on files across devices, with robust search and offline access.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googlemeet",
+    "name": "Google Meet",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Google Meet is a secure video conferencing platform that integrates with Google Workspace, facilitating remote meetings, screen sharing, and chat.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googlephotos",
+    "name": "Google Photos",
+    "access": "managed",
+    "category": "media",
+    "about": "Google Photos is a cloud-based photo storage and organization service offering automatic backups, AI-assisted search, and shared albums for personal and collaborative media management.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googlesheets",
+    "name": "Google Sheets",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Google Sheets is a cloud-based spreadsheet tool enabling real-time collaboration, data analysis, and integration with other Google Workspace apps.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googleslides",
+    "name": "Google Slides",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Google Slides is a cloud-based presentation editor with real-time collaboration, template gallery, and integration with other Google Workspace apps.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googlesuper",
+    "name": "Google Super",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Google Super App combines all Google services including Drive, Calendar, Gmail, Sheets, Analytics, Ads, and more, providing a unified platform for seamless integration and management of your digital life.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "googletasks",
+    "name": "Google Tasks",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Google Tasks provides a simple to-do list and task management system integrated into Gmail and Google Calendar for quick and easy tracking.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "gorgias",
+    "name": "Gorgias",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Gorgias is a helpdesk and live chat platform specializing in e-commerce, offering automated support, order management, and unified customer communication."
+  },
+  {
+    "slug": "graphhopper",
+    "name": "GraphHopper",
+    "access": "instant",
+    "category": "web",
+    "about": "GraphHopper Directions API provides enterprise-grade routing services, including route planning, optimization, geocoding, and more, for various vehicle types."
+  },
+  {
+    "slug": "greenhouse",
+    "name": "Greenhouse",
+    "access": "managed",
+    "category": "other",
+    "about": "Applicant tracking and recruiting software to optimize your entire recruiting process."
+  },
+  {
+    "slug": "gumroad",
+    "name": "Gumroad",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Gumroad simplifies selling digital goods, physical products, and memberships by offering a streamlined checkout, marketing tools, and direct payout options."
+  },
+  {
+    "slug": "harvest",
+    "name": "Harvest",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Harvest is a time-tracking and invoicing tool designed for teams and freelancers, helping them log billable hours, manage projects, and streamline payments."
+  },
+  {
+    "slug": "harvestapi",
+    "name": "HarvestAPI",
+    "access": "instant",
+    "category": "other",
+    "about": "HarvestAPI provides recruiting and lead intelligence through LinkedIn people and company search, profile enrichment, and company enrichment APIs."
+  },
+  {
+    "slug": "higgsfield",
+    "name": "Higgsfield",
+    "access": "instant",
+    "category": "media",
+    "about": "Higgsfield AI provides asynchronous image and video generation APIs powered by multiple creative AI models."
+  },
+  {
+    "slug": "highlevel_location",
+    "name": "HighLevel Location",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "HighLevel provides Location-scoped CRM, marketing, conversations, calendars, payments, and business automation APIs."
+  },
+  {
+    "slug": "htmlcss_to_image",
+    "name": "HTML/CSS to Image",
+    "access": "instant",
+    "category": "media",
+    "about": "HTML/CSS to Image converts HTML, CSS, public web pages, and reusable templates into images and PDFs through an API."
+  },
+  {
+    "slug": "hubspot",
+    "name": "HubSpot",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "HubSpot is an inbound marketing, sales, and customer service platform integrating CRM, email automation, and analytics to facilitate lead nurturing and seamless customer experiences.",
+    "trademarkOwner": "HubSpot, Inc."
+  },
+  {
+    "slug": "hunter",
+    "name": "Hunter",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Hunter is an email marketing company specializing in lead generation and data enrichment."
+  },
+  {
+    "slug": "hyperbrowser",
+    "name": "Hyperbrowser",
+    "access": "instant",
+    "category": "web",
+    "about": "Hyperbrowser is a next-generation platform empowering AI agents and enabling effortless, scalable browser automation."
+  },
+  {
+    "slug": "icypeas",
+    "name": "Icypeas",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Icypeas is an email discovery and verification tool that allows users to find and verify professional email addresses using first name, last name, and company domain."
+  },
+  {
+    "slug": "ignav_flights",
+    "name": "Ignav Flights",
+    "access": "instant",
+    "category": "other",
+    "about": "Search airports and flight fares, compare one-way, round-trip, and flexible itineraries, and retrieve airline or travel-agency booking links with Ignav."
+  },
+  {
+    "slug": "instagram",
+    "name": "Instagram",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Instagram is a social media platform for sharing photos, videos, and stories. Only supports Instagram Business and Creator accounts, not Instagram Personal accounts.",
+    "trademarkOwner": "Meta Platforms, Inc."
+  },
+  {
+    "slug": "ipinfo_io",
+    "name": "IPinfo",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "IPinfo.io provides a comprehensive API for IP address geolocation and related data."
+  },
+  {
+    "slug": "jev",
+    "name": "Jev",
+    "access": "instant",
+    "category": "research",
+    "about": "Jev is TypeSafe AI's System One API for discovering available models and evaluating structured state with Noul, Choice, and Score questions."
+  },
+  {
+    "slug": "jira",
+    "name": "Jira",
+    "access": "managed",
+    "category": "productivity",
+    "about": "A tool for bug tracking, issue tracking, and agile project management.",
+    "trademarkOwner": "Atlassian"
+  },
+  {
+    "slug": "job_search",
+    "name": "Job Search",
+    "access": "instant",
+    "category": "other",
+    "about": "Search approved job-listing sources through fixed RapidAPI Runtime provider hosts. Availability depends on the connected RapidAPI application's subscriptions and plan entitlements."
+  },
+  {
+    "slug": "just_one_api",
+    "name": "Just One API",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "Just One API provides unified access to public social media, creator, entertainment, and ecommerce data across hundreds of metered endpoints."
+  },
+  {
+    "slug": "kit",
+    "name": "Kit",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Kit is a platform that allows creators to automate tasks and developers to build apps for the Kit App Store."
+  },
+  {
+    "slug": "leadmagic",
+    "name": "LeadMagic",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "LeadMagic provides people, company, jobs, advertising, and enrichment data for sales and recruiting workflows."
+  },
+  {
+    "slug": "limadata",
+    "name": "LimaData",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Limadata provides B2B person and company enrichment, contact discovery, database search, audience identity, and web research APIs."
+  },
+  {
+    "slug": "linkedin",
+    "name": "LinkedIn",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "LinkedIn is a professional networking platform enabling job seekers, companies, and thought leaders to connect, share content, and discover business opportunities.",
+    "trademarkOwner": "LinkedIn Corporation"
+  },
+  {
+    "slug": "linkhut",
+    "name": "Linkhut",
+    "access": "managed",
+    "category": "productivity",
+    "about": "LinkHut manages bookmarked links in a minimalistic, shareable interface, helping teams organize URLs and track references in one place."
+  },
+  {
+    "slug": "listennotes",
+    "name": "Listen Notes",
+    "access": "instant",
+    "category": "media",
+    "about": "Listen Notes is a powerful podcast search engine and database that allows you to discover, explore, and listen to millions of podcasts and episodes worldwide."
+  },
+  {
+    "slug": "logo_dev",
+    "name": "Logo.dev",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Logo.dev provides a high-quality logo API and company brand database, enabling developers to retrieve official high-resolution logos from any domain without scraping or manual effort."
+  },
+  {
+    "slug": "luma_labs",
+    "name": "Luma Labs",
+    "access": "instant",
+    "category": "media",
+    "about": "Create and manage AI image and video generations and reusable files through the current Luma Agents API."
+  },
+  {
+    "slug": "lusha",
+    "name": "Lusha",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "B2B contact enrichment and prospecting platform providing verified email addresses, phone numbers, and company information."
+  },
+  {
+    "slug": "magicslides",
+    "name": "MagicSlides",
+    "access": "instant",
+    "category": "media",
+    "about": "MagicSlides generates editable presentations and HTML slide decks from topics, templates, and AI models."
+  },
+  {
+    "slug": "mailchimp",
+    "name": "Mailchimp",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Mailchimp is an email marketing and automation platform providing campaign templates, audience segmentation, and performance analytics to drive engagement and conversions.",
+    "trademarkOwner": "Intuit Inc."
+  },
+  {
+    "slug": "marketstack",
+    "name": "Marketstack",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "Stock Data Real-Time, Intraday & Historical Market Data API providing access to 125,000+ tickers across 72+ stock exchanges worldwide."
+  },
+  {
+    "slug": "mathpix",
+    "name": "Mathpix",
+    "access": "instant",
+    "category": "documents-files",
+    "about": "Mathpix extracts text, mathematics, tables, and other structured content from images and documents and converts results into editable formats."
+  },
+  {
+    "slug": "memelord",
+    "name": "Memelord",
+    "access": "instant",
+    "category": "media",
+    "about": "Memelord generates and edits image and video memes from prompts, with hosted results and asynchronous video rendering."
+  },
+  {
+    "slug": "metaads",
+    "name": "Meta Ads",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Create, edit and get insights from ads across Meta technologies, including Facebook, Instagram, Messenger, WhatsApp and more.",
+    "trademarkOwner": "Meta Platforms, Inc."
+  },
+  {
+    "slug": "microsoft_365",
+    "name": "Microsoft 365",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Microsoft 365 combines Outlook, OneDrive, OneNote, Teams, SharePoint, Excel, Word, PowerPoint, To Do, and Bookings through Microsoft Graph.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_bookings",
+    "name": "Microsoft Bookings",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Microsoft Bookings provides shared business scheduling through Microsoft Graph, including booking businesses, appointments, customers, services, staff, and currencies.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_fabric",
+    "name": "Microsoft Fabric",
+    "access": "managed",
+    "category": "data-analytics",
+    "about": "Manage Microsoft Fabric workspaces, items, jobs, data services, governance, and tenant administration through the Fabric REST API.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_planner",
+    "name": "Microsoft Planner",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Microsoft Planner is a collaborative work management application for creating and organizing plans, buckets, tasks, assignments, checklists, and rosters through Microsoft Graph.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_power_bi",
+    "name": "Microsoft Power Bi",
+    "access": "managed",
+    "category": "data-analytics",
+    "about": "Microsoft Power BI is a business analytics service that provides interactive visualizations and business intelligence capabilities with an interface simple enough for end users to create their own reports and dashboards.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_powerpoint",
+    "name": "Microsoft PowerPoint",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Create, find, inspect, fill, edit, format, share, preview, version, copy, upload, download, organize, and delete Microsoft PowerPoint files through Microsoft Graph and OneDrive, including slide, shape, chart, comment, and geometry workflows.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_teams",
+    "name": "Microsoft Teams",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Microsoft Teams integrates chat, video meetings, and file storage within Microsoft 365, providing virtual collaboration and communication for distributed teams.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_todo",
+    "name": "Microsoft To Do",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Microsoft To Do is a cloud-based task management application that lets users create, organize, and track task lists, tasks, checklist items, and reminders across devices via Microsoft Graph.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "microsoft_word",
+    "name": "Microsoft Word",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Microsoft Word tools for finding, downloading, updating, and managing DOCX files in OneDrive and SharePoint through Microsoft Graph.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "minimax",
+    "name": "MiniMax",
+    "access": "instant",
+    "category": "research",
+    "about": "MiniMax provides multimodal AI APIs for text, video, speech, image, music, and file workflows."
+  },
+  {
+    "slug": "mistral_ai",
+    "name": "Mistral AI",
+    "access": "instant",
+    "category": "research",
+    "about": "Mistral AI is a research lab building state-of-the-art open-source language models and providing APIs for developers and enterprises to integrate these models into their applications."
+  },
+  {
+    "slug": "moneybird",
+    "name": "Moneybird",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Moneybird is an online invoicing and accounting platform designed for small businesses and freelancers, offering features like invoicing, expense tracking, and financial reporting."
+  },
+  {
+    "slug": "mrscraper",
+    "name": "MrScraper",
+    "access": "instant",
+    "category": "web",
+    "about": "MrScraper provides web scraping APIs for structured extraction, search results, marketplace data, travel data, and web unblocking."
+  },
+  {
+    "slug": "mural",
+    "name": "Mural",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Mural is a digital whiteboard platform enabling distributed teams to visually brainstorm, map ideas, and collaborate in real time with sticky notes and diagrams."
+  },
+  {
+    "slug": "notebook_lm",
+    "name": "NotebookLM",
+    "access": "managed",
+    "category": "research",
+    "about": "NotebookLM Enterprise is Google's licensed, source-grounded notebook service for organizing sources in global-location deployments.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "omnisend",
+    "name": "Omnisend",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Omnisend is a marketing automation platform for ecommerce businesses, focusing on email and SMS marketing."
+  },
+  {
+    "slug": "one_drive",
+    "name": "OneDrive",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "OneDrive is Microsoft’s cloud storage solution enabling users to store, sync, and share files across devices, offering offline access, real-time collaboration, and enterprise-grade security.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "onenote",
+    "name": "Microsoft OneNote",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Digital notebook for capturing and organizing notes, drawings, and information.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "openai",
+    "name": "OpenAI",
+    "access": "instant",
+    "category": "research",
+    "about": "Toolkit for OpenAI APIs: manage Assistants, Threads/Messages; upload/list/delete Files; list/retrieve Models (including vision/multimodal); and view fine-tune listings and events."
+  },
+  {
+    "slug": "openalex",
+    "name": "OpenAlex",
+    "access": "instant",
+    "category": "research",
+    "about": "OpenAlex is an open catalog of scholarly works, authors, institutions, sources, topics, and related research metadata."
+  },
+  {
+    "slug": "openrouter",
+    "name": "OpenRouter",
+    "access": "instant",
+    "category": "research",
+    "about": "OpenRouter is a platform that provides a unified API for accessing various large language models (LLMs) from different providers, allowing developers to integrate multiple AI models seamlessly."
+  },
+  {
+    "slug": "openweb_ninja",
+    "name": "OpenWeb Ninja",
+    "access": "instant",
+    "category": "web",
+    "about": "OpenWeb Ninja provides native APIs for web search, AI answers, e-commerce, finance, jobs, maps, news, real estate, contact enrichment, traffic, and web scraping."
+  },
+  {
+    "slug": "outlook",
+    "name": "Outlook",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Outlook is Microsoft's email and calendaring platform integrating contacts and scheduling, enabling users to manage communications and events in a unified workspace.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "pagerduty",
+    "name": "PagerDuty",
+    "access": "managed",
+    "category": "infrastructure",
+    "about": "PagerDuty helps you proactively manage your digital operations by collecting data signals from anywhere, interpreting those signals using machine learning, automatically engaging the right people, and accelerating resolution and learning."
+  },
+  {
+    "slug": "parallel",
+    "name": "Parallel",
+    "access": "instant",
+    "category": "research",
+    "about": "Parallel offers a Task API for automated, structured web research, transforming natural language queries into precise, schema-compliant outputs."
+  },
+  {
+    "slug": "pdf_co",
+    "name": "PDF.co",
+    "access": "instant",
+    "category": "documents-files",
+    "about": "PDF.co is a REST API platform for PDF automation including PDF extraction, generation, editing, splitting, merging, form filling, barcode processing, OCR, document parsing, file conversion (PDF to Excel/CSV/JSON/XML/HTML/Image and vice versa), and AI-powered invoice parsing."
+  },
+  {
+    "slug": "peopledatalabs",
+    "name": "People Data Labs",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "PeopleDataLabs provides B2B data enrichment and identity resolution, empowering organizations to build enriched user profiles and validate customer information."
+  },
+  {
+    "slug": "perplexityai",
+    "name": "Perplexity AI",
+    "access": "instant",
+    "category": "research",
+    "about": "Perplexity AI provides conversational AI models for generating human-like text responses."
+  },
+  {
+    "slug": "photoroom",
+    "name": "PhotoRoom",
+    "access": "instant",
+    "category": "media",
+    "about": "PhotoRoom provides AI-powered APIs for removing backgrounds, editing and resizing product photos, generating images from prompts, and checking account credit usage."
+  },
+  {
+    "slug": "pinterest",
+    "name": "Pinterest",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Pinterest is a visual discovery platform for finding ideas like recipes, home and style inspiration, and more."
+  },
+  {
+    "slug": "pinterest_ads",
+    "name": "Pinterest Ads",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Pinterest Ads API for managing advertising accounts, campaigns, ad groups, ads, targeting, and reporting."
+  },
+  {
+    "slug": "pipedrive",
+    "name": "Pipedrive",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Pipedrive is a sales management tool built around pipeline visualization, lead tracking, activity reminders, and automation to keep deals progressing."
+  },
+  {
+    "slug": "ploid",
+    "name": "Ploid",
+    "access": "instant",
+    "category": "productivity",
+    "about": "Ploid provides people research, identity enrichment, public LinkedIn intelligence, and agent-powered research APIs."
+  },
+  {
+    "slug": "predict_leads",
+    "name": "PredictLeads",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "PredictLeads provides company intelligence on hiring, technologies, financing, news, products, business connections, and other growth signals."
+  },
+  {
+    "slug": "productboard",
+    "name": "Productboard",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Productboard is a product management platform that gathers feedback, prioritizes features, and aligns roadmaps based on customer insights and strategic goals."
+  },
+  {
+    "slug": "prospeo",
+    "name": "Prospeo",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Prospeo provides B2B person and company search, enrichment, and verified contact data through its REST API."
+  },
+  {
+    "slug": "pushbullet",
+    "name": "Pushbullet",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Pushbullet enables seamless sharing of notifications and files across devices."
+  },
+  {
+    "slug": "quickbooks",
+    "name": "QuickBooks",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Quickbooks is a cloud-based accounting software that helps you manage your finances, track your income and expenses, and get insights into your business.",
+    "trademarkOwner": "Intuit Inc."
+  },
+  {
+    "slug": "reddit",
+    "name": "Reddit",
+    "access": "managed",
+    "category": "web",
+    "about": "Reddit is a social news platform with user-driven communities (subreddits), offering content sharing, discussions, and viral marketing opportunities for brands."
+  },
+  {
+    "slug": "reddit_ads",
+    "name": "Reddit Ads",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Reddit Ads API for managing advertising campaigns, conversions, and account data on Reddit."
+  },
+  {
+    "slug": "resend",
+    "name": "Resend",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "The universal API for sending emails."
+  },
+  {
+    "slug": "roam",
+    "name": "Roam",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Roam HQ provides APIs for secure messaging, chat, file sharing, and collaboration with enterprise-grade security and compliance features."
+  },
+  {
+    "slug": "salesforce",
+    "name": "Salesforce",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Salesforce is a leading CRM platform integrating sales, service, marketing, and analytics to build customer relationships and drive business growth.",
+    "trademarkOwner": "Salesforce, Inc."
+  },
+  {
+    "slug": "scrapecreators",
+    "name": "ScrapeCreators",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "ScrapeCreators extracts public profiles, posts, videos, comments, ads, and other data from social media and content platforms."
+  },
+  {
+    "slug": "se_ranking",
+    "name": "SE Ranking",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "SE Ranking provides SEO research, rank tracking, project management, website auditing, backlink analysis, and local marketing data."
+  },
+  {
+    "slug": "semrush",
+    "name": "Semrush",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Semrush provides legacy v3 SEO, domain, advertising, and PLA reports alongside v4 backlink and keyword metrics, projects, local listings and reviews, Google Business Profile management, and map rank tracking. Each tool works with one API version only: tools marked (v3) need a v3 API key and tools marked (v4) need a v4 key. Select the matching API Version when you connect."
+  },
+  {
+    "slug": "seoptimer",
+    "name": "SEOptimer",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "SEOptimer provides asynchronous website SEO audits with detailed check results and optional branded PDF reports."
+  },
+  {
+    "slug": "serpapi",
+    "name": "SerpApi",
+    "access": "instant",
+    "category": "research",
+    "about": "SerpApi provides a real-time API for structured search engine results, allowing developers to scrape, parse, and analyze SERP data for SEO and research."
+  },
+  {
+    "slug": "serper",
+    "name": "Serper",
+    "access": "instant",
+    "category": "research",
+    "about": "Serper provides real-time Google search results, place data, autocomplete suggestions, and webpage extraction through a structured API."
+  },
+  {
+    "slug": "servicem8",
+    "name": "Servicem8",
+    "access": "managed",
+    "category": "productivity",
+    "about": "ServiceM8 helps field service businesses schedule jobs, send quotes, and manage invoices, offering staff mobile apps and real-time job status tracking."
+  },
+  {
+    "slug": "share_point",
+    "name": "SharePoint",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "SharePoint is a Microsoft platform for document management and intranets, enabling teams to collaborate, store, and organize content securely and effectively.",
+    "trademarkOwner": "Microsoft Corporation"
+  },
+  {
+    "slug": "shippo",
+    "name": "Shippo",
+    "access": "managed",
+    "category": "other",
+    "about": "Shipping API for e-commerce merchants to create labels, track packages, and manage shipping operations."
+  },
+  {
+    "slug": "slack",
+    "name": "Slack",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Slack is a channel-based messaging platform. With Slack, people can work together more effectively, connect all their software tools and services, and find the information they need to do their best work - all within a secure, enterprise-grade environment.",
+    "trademarkOwner": "Salesforce, Inc."
+  },
+  {
+    "slug": "slackbot",
+    "name": "Slackbot",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Slackbot gives agents workspace-wide read access to a Slack workspace on behalf of the installing user - search messages and files, browse channel and thread history, and look up users and channels - while continuing to post and react as the bot. Includes direct messages and user email addresses so agents can search across DMs and resolve users by email.",
+    "trademarkOwner": "Salesforce, Inc."
+  },
+  {
+    "slug": "splitwise",
+    "name": "Splitwise",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Splitwise helps you split bills and expenses with friends and family."
+  },
+  {
+    "slug": "stack_exchange",
+    "name": "Stack Exchange",
+    "access": "managed",
+    "category": "research",
+    "about": "Stack Exchange is a network of Q&A communities where users ask questions, share knowledge, and collaborate on topics like coding, math, and more."
+  },
+  {
+    "slug": "strale",
+    "name": "Strale",
+    "access": "instant",
+    "category": "developer-tools",
+    "about": "Strale provides API capabilities, reusable solutions, trust checks, and EUR wallet-backed execution through a single developer platform."
+  },
+  {
+    "slug": "supadata",
+    "name": "Supadata",
+    "access": "instant",
+    "category": "media",
+    "about": "Supadata is a web and video-to-text API that extracts transcripts from YouTube, TikTok, Instagram, Facebook, X (Twitter) and video files, retrieves social media metadata, and converts web content to markdown for AI training and content analysis."
+  },
+  {
+    "slug": "surf",
+    "name": "Surf",
+    "access": "instant",
+    "category": "research",
+    "about": "Surf provides AI-ready financial, crypto, prediction-market, equity, on-chain, news, search, and web data through a unified API."
+  },
+  {
+    "slug": "tavily",
+    "name": "Tavily",
+    "access": "instant",
+    "category": "research",
+    "about": "Tavily offers search and data retrieval solutions, helping teams quickly locate and filter relevant information from documents, databases, or web sources."
+  },
+  {
+    "slug": "thecompaniesapi",
+    "name": "The Companies API",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Search, enrich, and analyze company data, technologies, locations, lists, and related business intelligence."
+  },
+  {
+    "slug": "ticketmaster",
+    "name": "Ticketmaster",
+    "access": "managed",
+    "category": "other",
+    "about": "Ticketmaster provides APIs for event discovery, inventory management, and ticketing solutions."
+  },
+  {
+    "slug": "ticktick",
+    "name": "Ticktick",
+    "access": "managed",
+    "category": "productivity",
+    "about": "TickTick is a cross-platform task management and to-do list application designed to help users organize their tasks and schedules efficiently."
+  },
+  {
+    "slug": "tik_hub",
+    "name": "TikHub",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "Read supported social and TikHub metadata routes with one TikHub API key. Routes requiring platform cookies, proxies, logins, sessions, device identities, fingerprints, or signatures are excluded."
+  },
+  {
+    "slug": "tiktok_ads",
+    "name": "TikTok Ads",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Use TikTok API for Business actions to read advertisers, campaigns, ad groups, ads, audiences, creatives, catalogs, Business Centers, balances, billing, and transactions; manage advertiser settings, Asset Groups, disabled-by-default Smart+ and GMV Max resources, catalog feeds and videos, creative sharing, Pangle block lists, and selected compliance workflows; and retrieve MMM, GMV Max, and Smart+ reports."
+  },
+  {
+    "slug": "timely",
+    "name": "Timely",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Timely is an automatic time-tracking platform capturing activity across applications, calendars, and devices, creating detailed timesheets for billing or productivity insights."
+  },
+  {
+    "slug": "tinyfish",
+    "name": "TinyFish",
+    "access": "instant",
+    "category": "productivity",
+    "about": "TinyFish provides web automation, live search, content extraction, research, browser sessions, reusable browser profiles, and run management through native REST APIs."
+  },
+  {
+    "slug": "tomba",
+    "name": "Tomba",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "Tomba is an Email Finder for B2B sales and email marketing."
+  },
+  {
+    "slug": "trello",
+    "name": "Trello",
+    "access": "managed",
+    "category": "productivity",
+    "about": "A web-based, kanban-style, list-making application.",
+    "trademarkOwner": "Atlassian"
+  },
+  {
+    "slug": "tryfundable",
+    "name": "TryFundable",
+    "access": "instant",
+    "category": "finance-payments",
+    "about": "TryFundable provides private-market company, investor, person, funding-deal, location, and industry data for fundraising research and prospecting."
+  },
+  {
+    "slug": "twelve_data",
+    "name": "Twelve Data",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "Twelve Data provides a comprehensive financial data API offering real-time and historical market data for stocks, forex, cryptocurrencies, ETFs, and indices."
+  },
+  {
+    "slug": "twitch",
+    "name": "Twitch",
+    "access": "managed",
+    "category": "media",
+    "about": "Twitch is a live streaming platform popular with gamers, creators, and communities, offering real-time interaction and monetization through subscriptions and donations."
+  },
+  {
+    "slug": "typeform",
+    "name": "Typeform",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Build beautiful, interactive forms that people love to fill out. Collect data, accept payments, and integrate with your favorite tools."
+  },
+  {
+    "slug": "vaquill",
+    "name": "Vaquill",
+    "access": "instant",
+    "category": "research",
+    "about": "Vaquill provides API access to US statutes, legal research, citation resolution, credit usage, and board-change watches."
+  },
+  {
+    "slug": "wakatime",
+    "name": "WakaTime",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "WakaTime offers automatic time tracking for developers, integrating with code editors and delivering dashboards on coding activity, project progress, and productivity."
+  },
+  {
+    "slug": "web3_career",
+    "name": "Web3 Career",
+    "access": "instant",
+    "category": "other",
+    "about": "Search Web3 Career job listings with filters for technology, role, location, and remote work."
+  },
+  {
+    "slug": "webex",
+    "name": "Webex",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Webex is a Cisco-powered video conferencing and collaboration platform offering online meetings, webinars, screen sharing, and team messaging.",
+    "trademarkOwner": "Cisco Systems, Inc."
+  },
+  {
+    "slug": "whatsapp",
+    "name": "WhatsApp",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Enables interaction with customers through the WhatsApp Business API for messaging and automation. Only supports WhatsApp Business accounts, not WhatsApp Personal accounts.",
+    "trademarkOwner": "Meta Platforms, Inc."
+  },
+  {
+    "slug": "wrike",
+    "name": "Wrike",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Wrike is a project management and collaboration tool offering customizable workflows, Gantt charts, reporting, and resource management to boost team productivity."
+  },
+  {
+    "slug": "yandex",
+    "name": "Yandex",
+    "access": "managed",
+    "category": "web",
+    "about": "Yandex is a Russian internet services provider offering search, email, navigation, and other web-based solutions, often referred to as “Russia’s Google”."
+  },
+  {
+    "slug": "yelp",
+    "name": "Yelp",
+    "access": "instant",
+    "category": "data-analytics",
+    "about": "Yelp Fusion API provides access to business search, reviews, ratings, and local business information with rich data for location-based services."
+  },
+  {
+    "slug": "ynab",
+    "name": "YNAB",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "YNAB (You Need A Budget) is a budgeting tool helping users track expenses, plan finances, and gain control over spending to reduce debt."
+  },
+  {
+    "slug": "yousearch",
+    "name": "You.com",
+    "access": "instant",
+    "category": "research",
+    "about": "You.com gives AI agents real-time web search, page content extraction, citation-backed answers and in-depth research reports from You.com's search index."
+  },
+  {
+    "slug": "youtube",
+    "name": "YouTube",
+    "access": "managed",
+    "category": "media",
+    "about": "YouTube is a video-sharing platform with user-generated content, live streaming, and monetization opportunities, widely used for marketing, education, and entertainment.",
+    "trademarkOwner": "Google LLC"
+  },
+  {
+    "slug": "zendesk",
+    "name": "Zendesk",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Zendesk provides customer support software with ticketing, live chat, and knowledge base features, enabling efficient helpdesk operations and customer engagement."
+  },
+  {
+    "slug": "zeplin",
+    "name": "Zeplin",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "Zeplin is a design delivery platform that connects designers and developers, enabling access to design resources like projects, screens, components, and assets."
+  },
+  {
+    "slug": "zerobounce",
+    "name": "ZeroBounce",
+    "access": "instant",
+    "category": "sales-marketing",
+    "about": "ZeroBounce is an email validation and deliverability platform that helps businesses improve email marketing performance by identifying and removing invalid or risky email addresses."
+  },
+  {
+    "slug": "zoho",
+    "name": "Zoho",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Zoho is a suite of cloud applications including CRM, email marketing, and collaboration tools, enabling businesses to automate and scale operations.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_analytics",
+    "name": "Zoho Analytics",
+    "access": "managed",
+    "category": "data-analytics",
+    "about": "Zoho Analytics provides APIs for data, workspaces, reports, dashboards, sharing, user management, automation, and analytics administration.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_bigin",
+    "name": "Zoho Bigin",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Zoho Bigin is a simplified CRM solution from Zoho tailored for small businesses, focusing on pipeline tracking and relationship management.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_billing",
+    "name": "Zoho Billing",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Manage products, plans, customers, subscriptions, invoices, payments, hosted pages, events, and settings across regional Zoho Billing organizations.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_bookings",
+    "name": "Zoho Bookings",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Zoho Bookings is an appointment scheduling platform for managing workspaces, services, staff, resources, customers, availability, and bookings.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_books",
+    "name": "Zoho Books",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Zoho Books handles accounting, invoicing, and expense tracking, offering real-time collaboration and integrations within the Zoho ecosystem.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_bugtracker",
+    "name": "Zoho BugTracker",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Manage Zoho BugTracker portals, projects, bugs, comments, milestones, users, custom fields, and status posts across supported regional data centers.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_calendar",
+    "name": "Zoho Calendar",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Zoho Calendar manages calendars, events, availability, settings, and organizational resource bookings across Zoho data centers.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_campaigns",
+    "name": "Zoho Campaigns",
+    "access": "managed",
+    "category": "sales-marketing",
+    "about": "Manage Zoho Campaigns mailing lists, contacts, campaigns, reports, topics, tags, custom fields, and segments through the management API.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_cliq",
+    "name": "Zoho Cliq",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Team communication and collaboration platform by Zoho with channels, bots, and integrations.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_creator",
+    "name": "Zoho Creator",
+    "access": "managed",
+    "category": "developer-tools",
+    "about": "Zoho Creator is a low-code platform for building business applications and managing records, files, metadata, and bulk data operations.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_desk",
+    "name": "Zoho Desk",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Zoho Desk is a context-aware helpdesk platform enabling support teams to track tickets, automate workflows, and gain insights on customer interactions.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_expense",
+    "name": "Zoho Expense",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Zoho Expense automates expense reporting, approvals, reimbursements, trips, advances, and organization settings.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_forms",
+    "name": "Zoho Forms",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Zoho Forms is an online form builder for collecting responses, managing records and reports, and handling form attachments.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_inventory",
+    "name": "Zoho Inventory",
+    "access": "managed",
+    "category": "other",
+    "about": "Zoho Inventory helps businesses track stock, manage orders, and sync inventory across multiple sales channels, streamlining supply chain operations.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_invoice",
+    "name": "Zoho Invoice",
+    "access": "managed",
+    "category": "finance-payments",
+    "about": "Zoho Invoice simplifies billing, recurring payments, and expense management, helping freelancers and small businesses send professional invoices.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_mail",
+    "name": "Zoho Mail",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Zoho Mail is a secure and ad-free email hosting platform with collaboration tools, calendar integration, and extensive administrative controls.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_meeting",
+    "name": "Zoho Meeting",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Zoho Meeting provides online meetings and webinars with scheduling, registration, participant reporting, recordings, and organization user management.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_people",
+    "name": "Zoho People",
+    "access": "managed",
+    "category": "other",
+    "about": "Zoho People is a cloud HR platform for employee records, leave, attendance, shifts, timesheets, performance, files, learning, compensation, and HR workflows.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_projects",
+    "name": "Zoho Projects",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Manage Zoho Projects portals, projects, tasks, issues, time logs, users, forums, events, custom fields, and WorkDrive-backed documents across regional data centers.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_recruit",
+    "name": "Zoho Recruit",
+    "access": "managed",
+    "category": "other",
+    "about": "Zoho Recruit is an applicant tracking and recruitment platform for managing candidates, job openings, interviews, applications, and hiring workflows.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_salesiq",
+    "name": "Zoho SalesIQ",
+    "access": "managed",
+    "category": "inbox-collaboration",
+    "about": "Zoho SalesIQ provides live chat, visitor engagement, conversation management, and customer support APIs.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_sheet",
+    "name": "Zoho Sheet",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Zoho Sheet is a collaborative spreadsheet platform for creating, reading, formatting, analyzing, sharing, and automating workbook data.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_sign",
+    "name": "Zoho Sign",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Zoho Sign provides electronic signature workflows for creating, sending, tracking, and managing documents, templates, recipients, and account resources.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_survey",
+    "name": "Zoho Survey",
+    "access": "managed",
+    "category": "productivity",
+    "about": "Send email and SMS invitations through configured Zoho Survey trigger distributions.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoho_work_drive",
+    "name": "Zoho WorkDrive",
+    "access": "managed",
+    "category": "documents-files",
+    "about": "Zoho WorkDrive is a cloud file management and team collaboration platform for organizing, sharing, searching, and governing business content.",
+    "trademarkOwner": "Zoho Corporation"
+  },
+  {
+    "slug": "zoom",
+    "name": "Zoom",
+    "access": "managed",
+    "category": "scheduling",
+    "about": "Zoom is a video conferencing and online meeting platform featuring breakout rooms, screen sharing, and integrations with various enterprise tools."
+  }
+]

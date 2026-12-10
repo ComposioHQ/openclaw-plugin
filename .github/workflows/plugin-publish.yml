@@ -11,6 +11,7 @@ on:
       - index.js
       - assets/**
       - scripts/check-version-bump.sh
+      - scripts/configure-clawhub-auth.sh
       - .github/workflows/plugin-publish.yml
   push:
     branches:
@@ -188,25 +189,7 @@ jobs:
       - name: Configure ClawHub authentication
         env:
           CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
-        run: |
-          if [ -z "$CLAWHUB_TOKEN" ]; then
-            if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; then
-              echo "::error::Push publishes require CLAWHUB_TOKEN. Use a manual main-branch dispatch for OIDC trusted publishing."
-              exit 1
-            fi
-            if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
-              echo "::error::ClawHub trusted publishing requires id-token: write."
-              exit 1
-            fi
-            echo "Using GitHub OIDC trusted publishing."
-            exit 0
-          fi
-
-          config_path="$RUNNER_TEMP/clawhub-config.json"
-          export CLAWHUB_CONFIG_PATH="$config_path"
-          node -e 'const fs = require("node:fs"); fs.writeFileSync(process.env.CLAWHUB_CONFIG_PATH, JSON.stringify({ registry: "https://clawhub.ai", token: process.env.CLAWHUB_TOKEN }, null, 2) + "\n", { mode: 0o600 });'
-          echo "CLAWHUB_CONFIG_PATH=$config_path" >> "$GITHUB_ENV"
-          echo "CLAWHUB_MANUAL_OVERRIDE=true" >> "$GITHUB_ENV"
+        run: bash scripts/configure-clawhub-auth.sh
 
       - name: Publish package and wait for publication
         env:
@@ -233,8 +216,8 @@ jobs:
             --wait-timeout 1800
             --json
           )
-          if [ "${CLAWHUB_MANUAL_OVERRIDE:-}" = "true" ]; then
-            args+=(--manual-override-reason "GitHub Actions $GITHUB_EVENT_NAME publish via CLAWHUB_TOKEN")
+          if [ -n "${CLAWHUB_MANUAL_OVERRIDE_REASON:-}" ]; then
+            args+=(--manual-override-reason "$CLAWHUB_MANUAL_OVERRIDE_REASON")
           fi
           "$CLAWHUB" "${args[@]}"
 

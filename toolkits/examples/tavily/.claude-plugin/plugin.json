@@ -1,0 +1,6 @@
+{
+  "name": "composio-tavily",
+  "version": "0.0.0",
+  "description": "Use Tavily in OpenClaw. Start right away with Composio Instant, or connect your own Tavily account.",
+  "mcpServers": "./.mcp.json"
+}

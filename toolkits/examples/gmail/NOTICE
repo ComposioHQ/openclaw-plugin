@@ -1,0 +1,3 @@
+assets/icon.source.svg is the Gmail logo as served by Composio at https://logos.composio.dev/api/gmail, and assets/icon.png is rendered from it. Gmail is a trademark of Google LLC. The MIT license in LICENSE covers this plugin's manifests and documentation, not the logo or marks, and no endorsement by Google LLC is implied.
+
+Composio's hosted service and Gmail are subject to their own terms.

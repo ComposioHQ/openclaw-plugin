@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "composio-gmail": {
+      "url": "https://connect.composio.dev/mcp/gmail",
+      "description": "Sign in to Composio, then connect your Gmail account the first time an agent needs it.",
+      "auth": "oauth",
+      "type": "http"
+    }
+  }
+}

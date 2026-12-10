@@ -1,0 +1,22 @@
+{
+  "id": "composio-gmail",
+  "name": "Gmail (powered by Composio)",
+  "version": "0.0.0",
+  "description": "Use Gmail in OpenClaw. Sign in with Composio and connect your account in one step.",
+  "categories": [
+    "inbox-collaboration"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "mcpServers": {
+    "composio-gmail": {
+      "url": "https://connect.composio.dev/mcp/gmail",
+      "description": "Sign in to Composio, then connect your Gmail account the first time an agent needs it.",
+      "auth": "oauth",
+      "transport": "streamable-http"
+    }
+  }
+}

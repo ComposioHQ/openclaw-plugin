@@ -1,6 +1,6 @@
 {
   "name": "@composio/composio",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Connect OpenClaw to 1,000+ apps through Composio's hosted MCP server",
   "author": {
     "name": "Composio",

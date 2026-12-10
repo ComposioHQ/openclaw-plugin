@@ -28,7 +28,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   # The ClawHub CLI, installed by npm ci from .github/clawhub/package-lock.json.
   CLAWHUB: .github/clawhub/node_modules/.bin/clawhub
-  NODE_VERSION: "24.19.0"
+  NODE_VERSION: "26.15.0"
   OPENCLAW_VERSION: "2026.11.10"
 
 jobs:

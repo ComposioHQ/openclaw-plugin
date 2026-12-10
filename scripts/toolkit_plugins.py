@@ -695,6 +695,15 @@ def publish(args: argparse.Namespace) -> int:
     return 1 if failed else 0
 
 
+def latest_version_or_none(package: str) -> str | None:
+    """The latest version, or None when ClawHub can't be reached; verify looks again next time."""
+    try:
+        return latest_version(package)
+    except (urllib.error.URLError, ConnectionError, TimeoutError) as error:
+        print(f"Couldn't reach ClawHub for {package}: {error}", flush=True)
+        return None
+
+
 def verify(args: argparse.Namespace) -> int:
     """Wait until each uploaded version is ClawHub's latest; then name any that never went live."""
     waiting = {(upload["package"], upload["version"]) for upload in json.loads(args.uploaded)}
@@ -704,7 +713,7 @@ def verify(args: argparse.Namespace) -> int:
         # ClawHub scans each upload for several minutes, so look only after a wait.
         time.sleep(args.interval_seconds)
         with ThreadPoolExecutor(max_workers=LOOKUP_CONCURRENCY) as pool:
-            live = dict(zip(waiting, pool.map(latest_version, (package for package, _ in waiting))))
+            live = dict(zip(waiting, pool.map(latest_version_or_none, (package for package, _ in waiting))))
         waiting = {release for release in waiting if live[release] != release[1]}
         print(f"{total - len(waiting)} of {total} live on ClawHub.", flush=True)
         if time.monotonic() >= deadline:

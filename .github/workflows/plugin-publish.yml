@@ -223,7 +223,7 @@ jobs:
             --changelog "$CHANGELOG"
             --tags latest
             --categories tools
-            --topics composio,integrations,automation,productivity,oauth
+            --topics "composio,integrations,automation,productivity,oauth"
             --host-targets openclaw
             --source-repo "$GITHUB_REPOSITORY"
             --source-commit "$GITHUB_SHA"

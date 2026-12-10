@@ -68,24 +68,6 @@ openclaw plugins inspect composio --runtime --json
 The inspection should report the plugin as loaded, no hooks, and the
 `composio` MCP server.
 
-## Development
-
-```bash
-npm install --global openclaw@2026.11.10
-scripts/verify.sh
-```
-
-The package has no dependencies; OpenClaw is needed only to test it.
-`scripts/verify.sh` runs the repository contracts, then installs the exact
-`npm pack` artifact into an isolated OpenClaw home and checks that the plugin
-loads with the declared MCP server and no hooks.
-
-## Release
-
-`package.json` is the release-version source; `openclaw.plugin.json` must
-match it. Pull requests fail when packaged files change without a higher
-version, and they run ClawHub's runtime validator and a publish dry-run.
-
 ## License
 
 MIT. See [LICENSE](./LICENSE).

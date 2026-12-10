@@ -3,9 +3,10 @@ name: Toolkit plugins
 # Builds Composio's per-toolkit ClawHub plugins from toolkits/catalog.json and
 # toolkits/icons/. Each run renders every plugin and keeps the ones whose files
 # differ from their latest version on ClawHub, each at the next patch version.
-# A pull request validates them and reports what a merge would publish; on main
-# they are published. A failed or partial publish is finished by the next run,
-# at the latest the daily one.
+# A pull request validates them and reports what a merge would publish. On main
+# they are uploaded without waiting, and a second job waits until ClawHub has
+# scanned and published each one. A failed or partial publish is finished by the
+# next run, at the latest the daily one.
 
 on:
   pull_request:
@@ -32,6 +33,12 @@ on:
         type: string
 
 permissions: {}
+
+# Runs on main never overlap, so a run can't re-upload a version that the
+# previous run's verify job is still waiting on. Each pull request runs alone.
+concurrency:
+  group: toolkit-plugins-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -81,12 +88,11 @@ jobs:
     # Pull request runs have a refs/pull/ ref, so this holds for pushes, the schedule and dispatches.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 30
     # The clawhub environment holds CLAWHUB_TOKEN and only deploys from main.
     environment: clawhub
-    concurrency:
-      group: clawhub-publish-toolkits
-      cancel-in-progress: false
+    outputs:
+      uploaded: ${{ steps.publish.outputs.uploaded }}
     permissions:
       contents: read
       id-token: write
@@ -116,7 +122,8 @@ jobs:
           CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
         run: bash scripts/configure-clawhub-auth.sh
 
-      - name: Publish each built plugin and wait for publication
+      - name: Upload each built plugin
+        id: publish
         if: steps.build.outputs.count != '0'
         env:
           CHANGELOG_INPUT: ${{ inputs.changelog }}
@@ -129,3 +136,40 @@ jobs:
           --source-commit "$GITHUB_SHA"
           --source-ref "$GITHUB_REF"
           --manual-override-reason "${CLAWHUB_MANUAL_OVERRIDE_REASON:-}"
+
+  verify:
+    name: Wait for the uploads to go live
+    needs: publish
+    if: always() && needs.publish.outputs.uploaded != '' && needs.publish.outputs.uploaded != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    # Reads ClawHub only; the token is needed to show moderation details for an upload that never goes live.
+    environment: clawhub
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the locked ClawHub CLI
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/clawhub
+
+      - name: Configure ClawHub authentication
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+        run: bash scripts/configure-clawhub-auth.sh
+
+      - name: Wait until every upload is live
+        env:
+          UPLOADED: ${{ needs.publish.outputs.uploaded }}
+        run: >-
+          python3 scripts/toolkit_plugins.py verify
+          --uploaded "$UPLOADED"
+          --clawhub "$CLAWHUB"

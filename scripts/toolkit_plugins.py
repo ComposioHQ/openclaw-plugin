@@ -14,7 +14,8 @@ Subcommands:
   sync [DATA]               add new toolkits from Composio's toolkit data to the catalog
   build --out DIR           render every plugin that differs from ClawHub into DIR
   validate --dir DIR ...    run ClawHub's validator on every plugin build wrote into DIR
-  publish --dir DIR ...     publish every plugin build wrote into DIR
+  publish --dir DIR ...     upload every plugin build wrote into DIR, without waiting for ClawHub's scan
+  verify ...                wait until every uploaded version is live on ClawHub
 """
 
 from __future__ import annotations
@@ -62,8 +63,10 @@ CLAWHUB_PACKAGES_API = "https://clawhub.ai/api/v1/packages"
 COMPOSIO_TOOLKITS_URL = "https://docs.composio.dev/data/toolkits.json"
 SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)*")
 FIRST_VERSION = "0.1.0"
-# ClawHub CLI commands run this many at a time; a publish waits for ClawHub to finish publication.
-CLAWHUB_CONCURRENCY = 4
+# ClawHub validations run this many at a time; each starts its own Plugin Inspector.
+VALIDATE_CONCURRENCY = 4
+# Uploads take seconds, so publishing runs more at once; ClawHub scans each upload afterwards.
+PUBLISH_CONCURRENCY = 16
 # ClawHub lookups run this many at a time; ClawHub resets connections under heavier load.
 LOOKUP_CONCURRENCY = 8
 # A lookup that fails with a connection error, 429 or 5xx is retried after 1, 2 and 4 seconds.
@@ -522,12 +525,16 @@ def clawhub_get(package: str, path: str = "", query: dict[str, str] | None = Non
     raise AssertionError("unreachable")
 
 
+def latest_version(package: str) -> str | None:
+    summary = clawhub_get(package)
+    return None if summary is None else json.loads(summary)["package"]["latestVersion"]
+
+
 def published_files(package: str) -> tuple[str, dict[str, str]] | None:
     """ClawHub's latest version of a package and each of its files' SHA-256, or None if unpublished."""
-    summary = clawhub_get(package)
-    if summary is None:
+    version = latest_version(package)
+    if version is None:
         return None
-    version = json.loads(summary)["package"]["latestVersion"]
     files = json.loads(clawhub_get(package, f"/versions/{urllib.parse.quote(version)}"))["version"]["files"]
     return version, {file["path"]: file["sha256"] for file in files}
 
@@ -600,11 +607,16 @@ def build(out: Path, summary: Path | None) -> int:
         with summary.open("a", encoding="utf-8") as handle:
             handle.write(report)
     # Lets a workflow skip validating or publishing when nothing changed.
-    if "GITHUB_OUTPUT" in os.environ:
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
-            handle.write(f"count={len(releases)}\n")
+    write_github_output("count", str(len(releases)))
     print(report)
     return 0
+
+
+def write_github_output(name: str, value: str) -> None:
+    """Set a step output when running in GitHub Actions."""
+    if "GITHUB_OUTPUT" in os.environ:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+            handle.write(f"{name}={value}\n")
 
 
 def built_plugins(out: Path) -> list[BuiltPlugin]:
@@ -615,23 +627,28 @@ def built_plugins(out: Path) -> list[BuiltPlugin]:
     return plugins
 
 
-def run_each(plugins: list[BuiltPlugin], command: Callable[[BuiltPlugin], list[str]], action: str) -> int:
-    """Run one ClawHub CLI command per plugin, a few at a time; fail if any failed."""
+def run_each(
+    plugins: list[BuiltPlugin],
+    command: Callable[[BuiltPlugin], list[str]],
+    action: str,
+    concurrency: int,
+) -> list[BuiltPlugin]:
+    """Run one ClawHub CLI command per plugin, a few at a time; return the plugins it failed for."""
 
     def run(plugin: BuiltPlugin) -> subprocess.CompletedProcess[str]:
         return subprocess.run(command(plugin), cwd=REPO_ROOT, capture_output=True, text=True)
 
-    failed = 0
-    with ThreadPoolExecutor(max_workers=CLAWHUB_CONCURRENCY) as pool:
+    failed = []
+    with ThreadPoolExecutor(max_workers=concurrency) as pool:
         for plugin, result in zip(plugins, pool.map(run, plugins)):
             print(f"::group::{action} {plugin.package} {plugin.version}")
             print(result.stdout + result.stderr)
             print("::endgroup::")
             if result.returncode != 0:
-                failed += 1
+                failed.append(plugin)
                 print(f"::error::{action} {plugin.package} {plugin.version} failed.")
-    print(f"{action}: {len(plugins) - failed} of {len(plugins)} succeeded.")
-    return 1 if failed else 0
+    print(f"{action}: {len(plugins) - len(failed)} of {len(plugins)} succeeded.")
+    return failed
 
 
 def validate(args: argparse.Namespace) -> int:
@@ -645,7 +662,7 @@ def validate(args: argparse.Namespace) -> int:
                 "--json",
             ]
 
-        return run_each(built_plugins(args.dir), command, "Validate")
+        return 1 if run_each(built_plugins(args.dir), command, "Validate", VALIDATE_CONCURRENCY) else 0
 
 
 def publish(args: argparse.Namespace) -> int:
@@ -664,14 +681,44 @@ def publish(args: argparse.Namespace) -> int:
             "--source-commit", args.source_commit,
             "--source-ref", args.source_ref,
             "--source-path", "toolkits",
-            "--wait", "--wait-timeout", "1800",
             "--json",
         ]
         if args.manual_override_reason:
             publish_args += ["--manual-override-reason", args.manual_override_reason]
         return publish_args
 
-    return run_each(built_plugins(args.dir), command, "Publish")
+    plugins = built_plugins(args.dir)
+    failed = run_each(plugins, command, "Publish", PUBLISH_CONCURRENCY)
+    uploaded = [{"package": plugin.package, "version": plugin.version} for plugin in plugins if plugin not in failed]
+    # Hands the uploads to the job that waits for them to go live.
+    write_github_output("uploaded", json.dumps(uploaded))
+    return 1 if failed else 0
+
+
+def verify(args: argparse.Namespace) -> int:
+    """Wait until each uploaded version is ClawHub's latest; then name any that never went live."""
+    waiting = {(upload["package"], upload["version"]) for upload in json.loads(args.uploaded)}
+    total = len(waiting)
+    deadline = time.monotonic() + args.timeout_minutes * 60
+    while waiting:
+        # ClawHub scans each upload for several minutes, so look only after a wait.
+        time.sleep(args.interval_seconds)
+        with ThreadPoolExecutor(max_workers=LOOKUP_CONCURRENCY) as pool:
+            live = dict(zip(waiting, pool.map(latest_version, (package for package, _ in waiting))))
+        waiting = {release for release in waiting if live[release] != release[1]}
+        print(f"{total - len(waiting)} of {total} live on ClawHub.", flush=True)
+        if time.monotonic() >= deadline:
+            break
+    for package, version in sorted(waiting):
+        status = subprocess.run(
+            [args.clawhub, "package", "moderation-status", package, "--json"],
+            cwd=REPO_ROOT, capture_output=True, text=True,
+        )
+        print(f"::error::{package} {version} is not live after {args.timeout_minutes} minutes.")
+        print(f"::group::ClawHub moderation status for {package}")
+        print(status.stdout + status.stderr)
+        print("::endgroup::")
+    return 1 if waiting else 0
 
 
 def main() -> int:
@@ -698,6 +745,11 @@ def main() -> int:
     publish_parser.add_argument("--source-commit", required=True)
     publish_parser.add_argument("--source-ref", required=True)
     publish_parser.add_argument("--manual-override-reason", default="")
+    verify_parser = commands.add_parser("verify")
+    verify_parser.add_argument("--uploaded", required=True, help="the JSON list publish wrote as its uploaded output")
+    verify_parser.add_argument("--clawhub", required=True, help="path to the ClawHub CLI, to read moderation status")
+    verify_parser.add_argument("--timeout-minutes", type=int, default=60)
+    verify_parser.add_argument("--interval-seconds", type=int, default=60)
     args = parser.parse_args()
     if args.command == "check":
         return check()
@@ -709,6 +761,8 @@ def main() -> int:
         return build(args.out, args.summary)
     if args.command == "validate":
         return validate(args)
+    if args.command == "verify":
+        return verify(args)
     return publish(args)
 
 

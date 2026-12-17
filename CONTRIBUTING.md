@@ -14,6 +14,16 @@ The package has no dependencies; OpenClaw is needed only to test it.
 `npm pack` artifact into an isolated OpenClaw home and checks that the plugin
 loads with the declared MCP server and no hooks.
 
+## Control UI
+
+The browser module and stylesheet in `dist/control-ui/` are plain source files,
+served directly by OpenClaw without a build step. Keep images local to this
+asset directory. The Composio mark comes from `assets/icon.png` and the app
+marks from `toolkits/icons/`. Run `npm test` to check registration, status
+refreshes and the package inventory. To check the page manually, install the
+packed plugin on a test Gateway and open **Pages → Composio**. Verify
+that **Open account settings** reaches the native Accounts section.
+
 ## Release
 
 `package.json` is the release-version source; `openclaw.plugin.json` must

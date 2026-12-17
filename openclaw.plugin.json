@@ -2,9 +2,9 @@
   "id": "composio",
   "name": "Composio",
   "description": "Connect OpenClaw to 1,000+ apps through Composio's hosted MCP server.",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "activation": {
-    "onStartup": false
+    "onStartup": true
   },
   "configSchema": {
     "type": "object",
@@ -18,5 +18,11 @@
       "auth": "oauth",
       "transport": "streamable-http"
     }
+  },
+  "controlUi": {
+    "entry": "dist/control-ui/index.js",
+    "styles": [
+      "dist/control-ui/index.css"
+    ]
   }
 }

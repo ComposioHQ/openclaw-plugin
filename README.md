@@ -49,6 +49,13 @@ Composio's tools for finding tools, checking app connections, and running
 actions. Apps you have not connected yet ask you to authorize them the first
 time they are used.
 
+## Composio in the Control UI
+
+Open **Pages → Composio** in OpenClaw to check the Gateway's sign-in
+status, find example requests, or browse Composio's toolkits. **Open account
+settings** takes you to the built-in plugin settings, where an administrator
+can sign in or out. A Composio sign-in does not mean every app is connected.
+
 ## Upgrading from 0.1
 
 Version 0.1 drove the local Composio CLI through a bundled skill and a prompt

@@ -23,13 +23,6 @@ class FakeElement extends EventTarget {
   readonly tag: string;
   children: (FakeElement | string)[] = [];
   href?: string;
-  type?: string;
-  disabled = false;
-  className = '';
-  alt = '';
-  src = '';
-  target = '';
-  rel = '';
 
   constructor(tag = '') {
     super();
@@ -168,9 +161,9 @@ test('reads only the Composio server and never treats a missing result as signed
   const { container, refresh } = fixture({
     t,
     connection: admin,
-    request: async <T,>(method: string, params?: Record<string, unknown>): Promise<T> => {
+    request: async (method, params) => {
       calls.push([method, params]);
-      return replies.shift() as T;
+      return replies.shift();
     },
   });
 
@@ -222,7 +215,7 @@ test('normalizes trailing slashes on basePath in the account settings link', asy
       t,
       connection: admin,
       basePath,
-      request: async <T,>() => result('unauthenticated') as T,
+      request: async () => result('unauthenticated'),
     });
     await settle();
     const links = collectLinks(container);
@@ -235,9 +228,9 @@ test('late inspection results cannot overwrite a newer state or a disposed page'
   const { container, refresh, lifetime } = fixture({
     t,
     connection: admin,
-    request: <T,>() =>
-      new Promise<T>(resolve => {
-        pending.push(value => resolve(value as T));
+    request: () =>
+      new Promise<PluginInspectionResult>(resolve => {
+        pending.push(resolve);
       }),
   });
 
@@ -260,9 +253,9 @@ test('a paused page refreshes on return and can recover after an inspection fail
   const { container, view, refresh } = fixture({
     t,
     connection: admin,
-    request: async <T,>() => {
+    request: async () => {
       if (++attempts === 1) throw new Error('offline');
-      return result('authorized') as T;
+      return result('authorized');
     },
   });
 

@@ -55,7 +55,7 @@ export interface ControlUiHost {
   readonly pluginId: string;
   readonly basePath?: string;
   readonly connection: ControlUiConnection;
-  request: <T = unknown>(method: string, params?: Record<string, unknown>) => Promise<T>;
+  request: (method: string, params?: Record<string, unknown>) => Promise<unknown>;
   subscribe: (listener: () => void) => ControlUiDisposer;
   readonly ui: {
     registerPage: (page: ControlUiPage) => ControlUiDisposer;
@@ -66,10 +66,4 @@ export interface ControlUiHost {
 export interface ControlUiPlugin {
   readonly id: string;
   activate: (host: ControlUiHost) => ControlUiDisposer;
-}
-
-export interface ExamplePrompt {
-  readonly apps: readonly [LogoName, LogoName];
-  readonly title: string;
-  readonly prompt: string;
 }

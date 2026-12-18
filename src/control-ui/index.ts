@@ -40,9 +40,7 @@ function mount(container: HTMLElement, context: ControlUiViewContext): ControlUi
     body.replaceChildren(...renderOverview({ host, state }));
   }
 
-  const unsubscribe = host.subscribe(() => {
-    void refresh();
-  });
+  const unsubscribe = host.subscribe(refresh);
 
   function dispose(): void {
     if (signal.aborted) return;
@@ -51,14 +49,10 @@ function mount(container: HTMLElement, context: ControlUiViewContext): ControlUi
     container.replaceChildren();
   }
 
-  const triggerRefresh = (): void => {
-    void refresh();
-  };
-
   context.signal.addEventListener('abort', dispose, { once: true, signal });
-  refreshButton.addEventListener('click', triggerRefresh, { signal });
-  window.addEventListener('focus', triggerRefresh, { signal });
-  document.addEventListener('visibilitychange', triggerRefresh, { signal });
+  refreshButton.addEventListener('click', refresh, { signal });
+  window.addEventListener('focus', refresh, { signal });
+  document.addEventListener('visibilitychange', refresh, { signal });
   void refresh();
 
   return {

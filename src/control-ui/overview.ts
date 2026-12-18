@@ -1,6 +1,12 @@
 import { buildAccountSettingsHref } from './account.js';
 import { createLink, createLogo, el } from './dom.js';
-import type { AccountState, ControlUiHost, ExamplePrompt } from './types.js';
+import type { AccountState, ControlUiHost, LogoName } from './types.js';
+
+interface ExamplePrompt {
+  readonly apps: readonly [LogoName, LogoName];
+  readonly title: string;
+  readonly prompt: string;
+}
 
 export const STATUS_LABELS: Readonly<Record<AccountState, string>> = {
   'admins-only': 'Admins only',

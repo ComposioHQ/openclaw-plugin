@@ -4,7 +4,11 @@ set -euo pipefail
 BASE_REF="${1:?usage: check-version-bump.sh <base-ref>}"
 merge_base="$(git merge-base "$BASE_REF" HEAD)"
 
-if git diff --quiet "$merge_base" HEAD -- package.json openclaw.plugin.json README.md LICENSE index.js assets/ src/control-ui/ dist/control-ui/ tsconfig.control-ui.json scripts/build-control-ui.ts; then
+if git diff --quiet "$merge_base" HEAD -- \
+  package.json openclaw.plugin.json README.md LICENSE index.js assets/ \
+  src/control-ui/ tsconfig.control-ui.json scripts/build-control-ui.ts \
+  toolkits/icons/gmail.svg toolkits/icons/googlecalendar.svg toolkits/icons/hubspot.svg \
+  toolkits/icons/slack.svg toolkits/icons/github.svg; then
   echo "No packaged changes relative to $merge_base; version bump not required."
   exit 0
 fi

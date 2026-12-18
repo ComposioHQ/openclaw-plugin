@@ -33,7 +33,7 @@
 .composio-page :is(h1, h2, strong) { color: var(--text-strong, var(--text)); font-weight: 650; }
 .composio-page h1 { flex: auto; font-size: 24px; }
 .composio-page h2 { font-size: 17px; }
-.composio-page p { margin-top: 6px; }
+.composio-page p:not(:first-child) { margin-top: 6px; }
 .composio-page output { font-size: 13px; font-weight: 550; }
 .composio-page > div { display: grid; gap: 16px; margin-top: 16px; }
 .composio-page section > div {

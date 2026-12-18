@@ -6,20 +6,21 @@ const manifest = JSON.parse(await readFile(new URL('../openclaw.plugin.json', im
 const { default: plugin } = await import(new URL('../' + manifest.controlUi.entry, import.meta.url));
 
 // Exercise the public page contract without installing a browser or contacting Composio.
-function fixture(t, connection, request) {
+function fixture(t, connection, request, basePath = '/gateway') {
   class Element extends EventTarget {
+    constructor(tag = '') { super(); this.tag = tag; }
     children = [];
     append(...nodes) { this.children.push(...nodes); }
     replaceChildren(...nodes) { this.children = nodes; }
     set textContent(text) { this.replaceChildren(text); }
     get textContent() { return this.children.map(child => child.textContent ?? child).join(' '); }
   }
-  globalThis.document = Object.assign(new EventTarget(), { createElement: () => new Element() });
+  globalThis.document = Object.assign(new EventTarget(), { createElement: tag => new Element(tag) });
   globalThis.window = new EventTarget();
   t.after(() => { delete globalThis.document; delete globalThis.window; });
   let page, navigation, refresh;
   const host = {
-    pluginId: manifest.id, basePath: '/gateway', connection, request,
+    pluginId: manifest.id, basePath, connection, request,
     ui: {
       registerPage(value) { page = value; return () => { page = undefined; }; },
       registerNavigation(value) { navigation = value; return () => { navigation = undefined; }; },
@@ -73,10 +74,29 @@ test('viewers and disconnected gateways do not make admin requests', async t => 
   const { container, refresh } = fixture(t, connection, request);
   await settle();
   assert.match(container.textContent, /Admins only/);
+  const body = container.children[0].children[1];
+  assert.deepEqual(body.children.map(child => child.tag), ['section']);
   Object.assign(connection, { canAdmin: true, connected: false });
   refresh(); await settle();
   assert.match(container.textContent, /Unavailable/);
+  assert.deepEqual(body.children.map(child => child.tag), ['section']);
   assert.equal(request.mock.callCount(), 0);
+});
+
+test('normalizes trailing slashes on basePath in the account settings link', async t => {
+  for (const [basePath, expected] of [
+    ['/', '/settings/plugins/composio'],
+    ['/gateway/', '/gateway/settings/plugins/composio'],
+  ]) {
+    const { container } = fixture(t, admin, async () => result('unauthenticated'), basePath);
+    await settle();
+    const links = [];
+    (function visit(node) {
+      if (node.href) links.push(node.href);
+      node.children?.forEach(visit);
+    })(container);
+    assert.ok(links.includes(expected), `expected ${expected} for basePath=${basePath}, got ${links.join(', ')}`);
+  }
 });
 
 test('late inspection results cannot overwrite a newer state or a disposed page', async t => {

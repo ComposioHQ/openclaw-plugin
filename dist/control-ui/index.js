@@ -44,13 +44,14 @@ function link(label, href) {
 
 function overview(host, state) {
   if (state === 'Admins only') {
-    return [el('p', 'Ask a Gateway administrator to manage the shared Composio account.')];
+    return [el('section', el('p', 'Ask a Gateway administrator to manage the shared Composio account.'))];
   }
   if (state === 'Unavailable') {
-    return [el('p', 'Could not check the Composio sign-in. Check the Gateway connection and refresh.')];
+    return [el('section', el('p', 'Could not check the Composio sign-in. Check the Gateway connection and refresh.'))];
   }
   const signedIn = state === 'Signed in';
-  const settings = link('Open account settings', `${host.basePath}/settings/plugins/composio`);
+  const basePath = (host.basePath ?? '').replace(/\/+$/, '');
+  const settings = link('Open account settings', `${basePath}/settings/plugins/composio`);
   const account = el('section',
     el('h2', signedIn ? 'Apps and connections' : 'Sign in to Composio'),
     el('p', signedIn

@@ -1,0 +1,60 @@
+.composio-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 32px) clamp(12px, 3vw, 24px) 64px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.composio-page :is(header, section) {
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--card, var(--bg));
+}
+
+.composio-page header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background:
+    radial-gradient(90% 160% at 0 0, #7b61ff30, transparent 65%),
+    radial-gradient(70% 140% at 100% 100%, #18c2a520, transparent 65%),
+    var(--card, var(--bg));
+}
+
+.composio-page img { width: 30px; height: 30px; object-fit: contain; border-radius: 7px; background: white; }
+.composio-page header img { width: 46px; height: 46px; border-radius: 12px; }
+.composio-page :is(h1, h2, p) { margin: 0; }
+.composio-page :is(h1, h2, strong) { color: var(--text-strong, var(--text)); font-weight: 650; }
+.composio-page h1 { flex: auto; font-size: 24px; }
+.composio-page h2 { font-size: 17px; }
+.composio-page p:not(:first-child) { margin-top: 6px; }
+.composio-page output { font-size: 13px; font-weight: 550; }
+.composio-page > div { display: grid; gap: 16px; margin-top: 16px; }
+.composio-page section > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.composio-page article { padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+.composio-page article > div { display: flex; gap: 6px; margin-bottom: 12px; }
+.composio-page a { display: inline-block; margin-top: 14px; color: var(--text-strong, var(--text)); text-underline-offset: 3px; }
+.composio-page :is(button, a:not([target])) {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text-strong, var(--text));
+  font: inherit;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+}
+.composio-page :is(button, a:not([target])):hover { background: var(--bg-hover); }
+.composio-page button:disabled { opacity: 0.6; cursor: progress; }

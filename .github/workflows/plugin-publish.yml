@@ -9,6 +9,7 @@ on:
       - README.md
       - LICENSE
       - index.js
+      - dist/control-ui/**
       - assets/**
       - scripts/check-version-bump.sh
       - scripts/configure-clawhub-auth.sh

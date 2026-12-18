@@ -1,6 +1,6 @@
 {
   "name": "@composio/composio",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Connect OpenClaw to 1,000+ apps through Composio's hosted MCP server",
   "author": {
     "name": "Composio",
@@ -9,13 +9,14 @@
   "type": "module",
   "files": [
     "index.js",
+    "dist/control-ui",
     "openclaw.plugin.json",
     "assets",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "python3 -m unittest discover -s tests -v"
+    "test": "python3 -m unittest discover -s tests -v && node --test tests/control-ui.test.mjs"
   },
   "peerDependencies": {
     "openclaw": ">=2026.11.10"

@@ -41,6 +41,14 @@ class RepositoryBoundaryTests(unittest.TestCase):
         self.assertEqual(server["auth"], "oauth")
         self.assertEqual(server["transport"], "streamable-http")
 
+    def test_overview_is_available_at_startup(self) -> None:
+        manifest = openclaw_manifest()
+        self.assertTrue(manifest["activation"]["onStartup"])
+        self.assertEqual(manifest["controlUi"], {
+            "entry": "dist/control-ui/index.js",
+            "styles": ["dist/control-ui/index.css"],
+        })
+
     def test_package_stays_a_clawhub_code_plugin(self) -> None:
         # ClawHub refuses a release whose family differs from the package's
         # earlier releases, and @composio/composio was published as a code plugin.
@@ -104,6 +112,9 @@ class RepositoryBoundaryTests(unittest.TestCase):
                 "README.md",
                 "assets/icon.png",
                 "index.js",
+                "dist/control-ui/index.js",
+                "dist/control-ui/index.css",
+                "dist/control-ui/logos.js",
                 "openclaw.plugin.json",
                 "package.json",
             },

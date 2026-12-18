@@ -16,7 +16,10 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "python3 -m unittest discover -s tests -v && node --test tests/control-ui.test.mjs"
+    "build": "node scripts/build-control-ui.ts",
+    "typecheck": "tsc -p tsconfig.control-ui.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build",
+    "test": "npm run build && python3 -m unittest discover -s tests -v && node --test tests/control-ui.test.ts"
   },
   "peerDependencies": {
     "openclaw": ">=2026.11.10"
@@ -65,5 +68,9 @@
     "integrations",
     "automation",
     "mcp"
-  ]
+  ],
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
 }

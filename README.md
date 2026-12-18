@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-Connect OpenClaw to [1,000+ apps](https://composio.dev/toolkits) through
+Connect OpenClaw to [2,000+ apps](https://composio.dev/toolkits) through
 [Composio's hosted MCP server](https://docs.composio.dev/docs/composio-connect).
 Ask for the outcome; OpenClaw chooses the workflow, while Composio handles tool
 discovery, live schemas, app connections, and execution.

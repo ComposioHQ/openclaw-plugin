@@ -3,6 +3,6 @@
 export default {
   id: "composio",
   name: "Composio",
-  description: "Connect OpenClaw to 1,000+ apps through Composio's hosted MCP server.",
+  description: "Connect OpenClaw to 2,000+ apps through Composio's hosted MCP server.",
   register() {},
 };

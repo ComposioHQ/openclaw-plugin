@@ -129,6 +129,26 @@ class ReleaseTests(unittest.TestCase):
         release = toolkit_plugins.release_for(self.toolkit, ("0.4.2", live))
         self.assertEqual((release.live_version, release.version), ("0.4.2", "0.4.3"))
 
+    def test_summary_markdown_diffs_changed_manifest_when_readme_is_unchanged(self) -> None:
+        release = toolkit_plugins.Release(self.toolkit, "0.1.0")
+        live_files = rendered(self.toolkit, "0.1.0")
+        old_manifest = json.loads(live_files["openclaw.plugin.json"])
+        old_manifest["description"] = "Old boilerplate description."
+        published = {
+            "README.md": live_files["README.md"].decode("utf-8"),
+            "openclaw.plugin.json": toolkit_plugins.json_text(old_manifest),
+        }
+
+        summary = toolkit_plugins.summary_markdown(
+            [release],
+            1,
+            fetch_text=lambda _pkg, _ver, path: published[path],
+        )
+
+        self.assertIn("openclaw.plugin.json", summary)
+        self.assertIn("-  \"description\": \"Old boilerplate description.\",", summary)
+        self.assertIn(f"+  \"description\": \"{self.toolkit.copy.summary}\",", summary)
+
 
 class SyncTests(unittest.TestCase):
     def test_sync_adds_new_managed_and_instant_toolkits_only(self) -> None:

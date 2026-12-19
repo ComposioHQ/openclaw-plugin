@@ -573,12 +573,27 @@ def plan(catalog: list[Toolkit]) -> list[Release]:
     return [release for release in releases if release is not None]
 
 
+SAMPLE_DIFF_PATHS = (
+    "README.md",
+    "openclaw.plugin.json",
+    "package.json",
+    ".mcp.json",
+    ".claude-plugin/plugin.json",
+    "NOTICE",
+    "LICENSE",
+)
+
+
 def published_text(package: str, version: str, path: str) -> str:
     return clawhub_get(package, "/file", {"path": path, "version": version}).decode("utf-8")
 
 
-def summary_markdown(releases: list[Release], total: int) -> str:
-    """What a merge would publish, with one README diff as a sample of what changes."""
+def summary_markdown(
+    releases: list[Release],
+    total: int,
+    fetch_text: Callable[[str, str, str], str] = published_text,
+) -> str:
+    """What a merge would publish, with one changed-file diff as a sample of what changes."""
     new = [release for release in releases if release.live_version is None]
     updated = [release for release in releases if release.live_version is not None]
     lines = [
@@ -595,15 +610,22 @@ def summary_markdown(releases: list[Release], total: int) -> str:
         lines += ["", "</details>"]
     if updated:
         sample = updated[0]
-        before = published_text(sample.toolkit.package, sample.live_version, "README.md")
-        after = rendered_files(sample.toolkit, sample.version)["README.md"].decode("utf-8")
-        diff = difflib.unified_diff(
-            before.splitlines(keepends=True),
-            after.splitlines(keepends=True),
-            f"{sample.toolkit.package}@{sample.live_version}/README.md",
-            f"{sample.toolkit.package}@{sample.version}/README.md",
-        )
-        lines += ["", f"Sample: the README of `{sample.toolkit.package}`.", "", "```diff", "".join(diff).rstrip(), "```"]
+        assert sample.live_version is not None
+        same_version_files = rendered_files(sample.toolkit, sample.live_version)
+        next_version_files = rendered_files(sample.toolkit, sample.version)
+        for path in SAMPLE_DIFF_PATHS:
+            before = fetch_text(sample.toolkit.package, sample.live_version, path)
+            if before == same_version_files[path].decode("utf-8"):
+                continue
+            after = next_version_files[path].decode("utf-8")
+            diff = difflib.unified_diff(
+                before.splitlines(keepends=True),
+                after.splitlines(keepends=True),
+                f"{sample.toolkit.package}@{sample.live_version}/{path}",
+                f"{sample.toolkit.package}@{sample.version}/{path}",
+            )
+            lines += ["", f"Sample: `{path}` of `{sample.toolkit.package}`.", "", "```diff", "".join(diff).rstrip(), "```"]
+            break
     return "\n".join(lines) + "\n"
 
 

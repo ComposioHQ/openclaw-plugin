@@ -14,21 +14,21 @@ A toolkit is in the catalog for one of two reasons:
 - **`icons/`:** each toolkit's logo as Composio serves it (`<slug>.svg`) and the 512 px icon rendered from it (`<slug>.png`).
 - **`examples/`:** two plugins exactly as they are published, apart from the placeholder version 0.0.0: [Gmail](examples/gmail/), a managed toolkit, and [Tavily](examples/tavily/), an Instant one. They are never published.
 
-Apart from the examples, plugin folders are not committed. `scripts/toolkit_plugins.py build` renders them, and versions come from ClawHub: a plugin whose rendered files differ from its latest published version gets the next patch version, and a new plugin starts at 0.1.0.
+Apart from the examples, plugin folders are not committed. `scripts/toolkit-plugins.ts build` renders them, and versions come from ClawHub: a plugin whose rendered files differ from its latest published version gets the next patch version, and a new plugin starts at 0.1.0.
 
 ## Change plugins
 
-Edit the catalog, or the templates in `scripts/toolkit_plugins.py`, then run `python3 scripts/toolkit_plugins.py examples` to update the examples and `npm test`. A test fails when the examples differ from what the templates render, so a template change shows up in the pull request's diff. On the pull request, the Toolkit plugins check lists the plugins a merge would publish, with a sample file diff, and runs ClawHub's validator on each of them.
+Edit the catalog, or the templates in `scripts/toolkit-plugins.ts`, then run `node scripts/toolkit-plugins.ts examples` to update the examples and `npm test`. A test fails when the examples differ from what the templates render, so a template change shows up in the pull request's diff. On the pull request, the Toolkit plugins check lists the plugins a merge would publish, with a sample file diff, and runs ClawHub's validator on each of them.
 
 To see the result locally:
 
 ```bash
-python3 scripts/toolkit_plugins.py build --out build/toolkit-plugins
+node scripts/toolkit-plugins.ts build --out build/toolkit-plugins
 ```
 
 ## Add toolkits
 
-1. Run `python3 scripts/toolkit_plugins.py sync`. It downloads Composio's toolkit data from `https://docs.composio.dev/data/toolkits.json`, which is rebuilt every few hours, and adds every toolkit with managed auth or Instant access that is not in the catalog or `excluded.json`. Review each new entry's name, category and description.
+1. Run `node scripts/toolkit-plugins.ts sync`. It downloads Composio's toolkit data from `https://docs.composio.dev/data/toolkits.json`, which is rebuilt every few hours, and adds every toolkit with managed auth or Instant access that is not in the catalog or `excluded.json`. Review each new entry's name, category and description.
 2. Fetch the logo of every toolkit that has no icon yet. The logo script needs Inkscape and Pillow; its docstring shows how to run it in a container.
 
    ```bash

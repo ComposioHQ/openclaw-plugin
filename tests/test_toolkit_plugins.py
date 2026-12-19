@@ -73,6 +73,44 @@ class CatalogTests(unittest.TestCase):
                 else:
                     self.assertNotIn("credits", readme)
 
+    def test_each_plugin_manifest_includes_its_catalog_description_and_name(self) -> None:
+        for toolkit in toolkit_plugins.load_catalog():
+            with self.subTest(slug=toolkit.slug):
+                expected_lead = toolkit_plugins.first_sentence(toolkit.about)
+                manifest_desc = rendered_json(toolkit, "openclaw.plugin.json")["description"]
+                package_desc = rendered_json(toolkit, "package.json")["description"]
+                claude_desc = rendered_json(toolkit, ".claude-plugin/plugin.json")["description"]
+                self.assertEqual(manifest_desc, package_desc)
+                self.assertEqual(manifest_desc, claude_desc)
+                self.assertTrue(manifest_desc.startswith(expected_lead), manifest_desc)
+                self.assertIn(toolkit.name, manifest_desc)
+                self.assertIn("Composio", manifest_desc)
+                self.assertIn("OpenClaw", manifest_desc)
+                # Multi-sentence catalog entries stay concise in manifests while keeping full text in README.
+                if expected_lead != toolkit.about:
+                    self.assertNotIn(toolkit.about, manifest_desc)
+                    self.assertIn(toolkit.about, rendered(toolkit)["README.md"].decode("utf-8"))
+
+    def test_first_sentence_and_summary_handle_domains_abbreviations_and_braces(self) -> None:
+        self.assertEqual(
+            toolkit_plugins.first_sentence("PDF.co handles files, e.g. invoices. Extra details follow."),
+            "PDF.co handles files, e.g. invoices.",
+        )
+        self.assertEqual(
+            toolkit_plugins.first_sentence("akta.pro provides data, i.e. signals. Second paragraph."),
+            "akta.pro provides data, i.e. signals.",
+        )
+        custom = toolkit_plugins.Toolkit(
+            slug="demo",
+            name="Demo",
+            access="managed",
+            category="tools",
+            about="Run templates like {foo} cleanly. Extra details.",
+            trademark_owner=None,
+        )
+        self.assertTrue(custom.copy.summary.startswith("Run templates like {foo} cleanly."))
+        self.assertIn("Demo", custom.copy.summary)
+
 
 class ReleaseTests(unittest.TestCase):
     toolkit = toolkit_plugins.load_catalog()[0]
@@ -90,6 +128,26 @@ class ReleaseTests(unittest.TestCase):
         live["README.md"] = "0" * 64
         release = toolkit_plugins.release_for(self.toolkit, ("0.4.2", live))
         self.assertEqual((release.live_version, release.version), ("0.4.2", "0.4.3"))
+
+    def test_summary_markdown_diffs_changed_manifest_when_readme_is_unchanged(self) -> None:
+        release = toolkit_plugins.Release(self.toolkit, "0.1.0")
+        live_files = rendered(self.toolkit, "0.1.0")
+        old_manifest = json.loads(live_files["openclaw.plugin.json"])
+        old_manifest["description"] = "Old boilerplate description."
+        published = {
+            "README.md": live_files["README.md"].decode("utf-8"),
+            "openclaw.plugin.json": toolkit_plugins.json_text(old_manifest),
+        }
+
+        summary = toolkit_plugins.summary_markdown(
+            [release],
+            1,
+            fetch_text=lambda _pkg, _ver, path: published[path],
+        )
+
+        self.assertIn("openclaw.plugin.json", summary)
+        self.assertIn("-  \"description\": \"Old boilerplate description.\",", summary)
+        self.assertIn(f"+  \"description\": \"{self.toolkit.copy.summary}\",", summary)
 
 
 class SyncTests(unittest.TestCase):

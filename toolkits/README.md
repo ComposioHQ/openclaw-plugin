@@ -18,7 +18,7 @@ Apart from the examples, plugin folders are not committed. `scripts/toolkit_plug
 
 ## Change plugins
 
-Edit the catalog, or the templates in `scripts/toolkit_plugins.py`, then run `python3 scripts/toolkit_plugins.py examples` to update the examples and `npm test`. A test fails when the examples differ from what the templates render, so a template change shows up in the pull request's diff. On the pull request, the Toolkit plugins check lists the plugins a merge would publish, with a sample README diff, and runs ClawHub's validator on each of them.
+Edit the catalog, or the templates in `scripts/toolkit_plugins.py`, then run `python3 scripts/toolkit_plugins.py examples` to update the examples and `npm test`. A test fails when the examples differ from what the templates render, so a template change shows up in the pull request's diff. On the pull request, the Toolkit plugins check lists the plugins a merge would publish, with a sample file diff, and runs ClawHub's validator on each of them.
 
 To see the result locally:
 

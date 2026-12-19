@@ -170,7 +170,7 @@ CLAWHUB_CATEGORY = {
 
 @dataclass(frozen=True)
 class AccessCopy:
-    """What a plugin tells its user, by how the toolkit is reached. Each text formats {name}."""
+    """What a plugin tells its user, by how the toolkit is reached. Each text formats {name} and {about}."""
 
     summary: str
     server_description: str
@@ -183,7 +183,7 @@ class AccessCopy:
 #   credits; the user can still connect their own account, which then takes over.
 ACCESS_COPY = {
     "managed": AccessCopy(
-        summary="Use {name} in OpenClaw. Sign in with Composio and connect your account in one step.",
+        summary="{about} Sign in with Composio to connect {name} in OpenClaw.",
         server_description="Sign in to Composio, then connect your {name} account the first time an agent needs it.",
         pitch=(
             "Composio handles the {name} sign-in and keeps the connection, so there is no developer app, "
@@ -195,7 +195,7 @@ ACCESS_COPY = {
         ),
     ),
     "instant": AccessCopy(
-        summary="Use {name} in OpenClaw. Start right away with Composio Instant, or connect your own {name} account.",
+        summary="{about} Use {name} in OpenClaw with Composio Instant, or connect your own account.",
         server_description="Sign in to Composio to use {name} with Instant or your own {name} account.",
         pitch=(
             "Start right away with Composio Instant: the {name} tools it supports run on Composio's account, so "
@@ -245,9 +245,15 @@ class Toolkit:
 
     @property
     def copy(self) -> AccessCopy:
-        """This toolkit's copy, with its name filled in."""
+        """This toolkit's copy, with its name and summary filled in."""
         template = ACCESS_COPY[self.access]
-        return AccessCopy(**{field: getattr(template, field).format(name=self.name) for field in AccessCopy.__dataclass_fields__})
+        about = first_sentence(self.about)
+        return AccessCopy(
+            **{
+                field: getattr(template, field).format(name=self.name, about=about)
+                for field in AccessCopy.__dataclass_fields__
+            }
+        )
 
 
 @dataclass(frozen=True)
@@ -458,6 +464,13 @@ def sentence(text: str) -> str:
     return text if not text or text[-1] in ".!?" else text + "."
 
 
+def first_sentence(text: str) -> str:
+    """First sentence of a toolkit description, for compact plugin manifest summaries."""
+    text = sentence(text)
+    match = re.search(r"(?<!\be\.g)(?<!\bi\.e)[.!?](?:\s+|$)", text)
+    return text[: match.start() + 1] if match else text
+
+
 def composio_toolkits(data_path: Path | None) -> list[dict[str, Any]]:
     """Composio's toolkit data, from a downloaded copy or else from the docs site."""
     if data_path is not None:
@@ -560,12 +573,27 @@ def plan(catalog: list[Toolkit]) -> list[Release]:
     return [release for release in releases if release is not None]
 
 
+SAMPLE_DIFF_PATHS = (
+    "README.md",
+    "openclaw.plugin.json",
+    "package.json",
+    ".mcp.json",
+    ".claude-plugin/plugin.json",
+    "NOTICE",
+    "LICENSE",
+)
+
+
 def published_text(package: str, version: str, path: str) -> str:
     return clawhub_get(package, "/file", {"path": path, "version": version}).decode("utf-8")
 
 
-def summary_markdown(releases: list[Release], total: int) -> str:
-    """What a merge would publish, with one README diff as a sample of what changes."""
+def summary_markdown(
+    releases: list[Release],
+    total: int,
+    fetch_text: Callable[[str, str, str], str] = published_text,
+) -> str:
+    """What a merge would publish, with one changed-file diff as a sample of what changes."""
     new = [release for release in releases if release.live_version is None]
     updated = [release for release in releases if release.live_version is not None]
     lines = [
@@ -582,15 +610,22 @@ def summary_markdown(releases: list[Release], total: int) -> str:
         lines += ["", "</details>"]
     if updated:
         sample = updated[0]
-        before = published_text(sample.toolkit.package, sample.live_version, "README.md")
-        after = rendered_files(sample.toolkit, sample.version)["README.md"].decode("utf-8")
-        diff = difflib.unified_diff(
-            before.splitlines(keepends=True),
-            after.splitlines(keepends=True),
-            f"{sample.toolkit.package}@{sample.live_version}/README.md",
-            f"{sample.toolkit.package}@{sample.version}/README.md",
-        )
-        lines += ["", f"Sample: the README of `{sample.toolkit.package}`.", "", "```diff", "".join(diff).rstrip(), "```"]
+        assert sample.live_version is not None
+        same_version_files = rendered_files(sample.toolkit, sample.live_version)
+        next_version_files = rendered_files(sample.toolkit, sample.version)
+        for path in SAMPLE_DIFF_PATHS:
+            before = fetch_text(sample.toolkit.package, sample.live_version, path)
+            if before == same_version_files[path].decode("utf-8"):
+                continue
+            after = next_version_files[path].decode("utf-8")
+            diff = difflib.unified_diff(
+                before.splitlines(keepends=True),
+                after.splitlines(keepends=True),
+                f"{sample.toolkit.package}@{sample.live_version}/{path}",
+                f"{sample.toolkit.package}@{sample.version}/{path}",
+            )
+            lines += ["", f"Sample: `{path}` of `{sample.toolkit.package}`.", "", "```diff", "".join(diff).rstrip(), "```"]
+            break
     return "\n".join(lines) + "\n"
 
 

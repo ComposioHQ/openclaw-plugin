@@ -1,6 +1,6 @@
 {
   "name": "composio-gmail",
   "version": "0.0.0",
-  "description": "Use Gmail in OpenClaw. Sign in with Composio and connect your account in one step.",
+  "description": "Gmail is Google’s email service, featuring spam protection, search functions, and seamless integration with other G Suite apps for productivity. Sign in with Composio to connect Gmail in OpenClaw.",
   "mcpServers": "./.mcp.json"
 }

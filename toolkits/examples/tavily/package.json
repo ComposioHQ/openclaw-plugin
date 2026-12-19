@@ -1,7 +1,7 @@
 {
   "name": "@composio/tavily",
   "version": "0.0.0",
-  "description": "Use Tavily in OpenClaw. Start right away with Composio Instant, or connect your own Tavily account.",
+  "description": "Tavily offers search and data retrieval solutions, helping teams quickly locate and filter relevant information from documents, databases, or web sources. Use Tavily in OpenClaw with Composio Instant, or connect your own account.",
   "license": "MIT",
   "repository": {
     "type": "git",

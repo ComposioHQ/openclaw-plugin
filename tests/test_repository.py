@@ -88,9 +88,29 @@ class RepositoryBoundaryTests(unittest.TestCase):
         script = (REPO_ROOT / "scripts" / "check-version-bump.sh").read_text(
             encoding="utf-8"
         )
-        packaged = {path.split("/", 1)[0] for path in package_manifest()["files"]}
-        for path in packaged | {"package.json"}:
+        build_script = (REPO_ROOT / "scripts" / "build-control-ui.ts").read_text(
+            encoding="utf-8"
+        )
+        inlined_icons = set(re.findall(r"toolkits/icons/[a-z0-9_-]+\.svg", build_script))
+        self.assertTrue(inlined_icons)
+
+        expected = {"package.json"}
+        for path in package_manifest()["files"]:
+            if path == "dist/control-ui":
+                expected.update(
+                    {
+                        "src/control-ui/",
+                        "tsconfig.control-ui.json",
+                        "scripts/build-control-ui.ts",
+                        *inlined_icons,
+                    }
+                )
+            else:
+                expected.add(path.split("/", 1)[0])
+
+        for path in expected:
             self.assertIn(path, script)
+        self.assertNotIn("dist/control-ui", script)
 
     def test_pack_contains_only_the_plugin(self) -> None:
         with tempfile.TemporaryDirectory() as cache:
@@ -105,6 +125,12 @@ class RepositoryBoundaryTests(unittest.TestCase):
                 text=True,
             )
         actual = {item["path"] for item in packed_entry(completed.stdout)["files"]}
+        compiled_ui = {
+            f"dist/control-ui/{path.stem}.js"
+            for path in (REPO_ROOT / "src" / "control-ui").glob("*.ts")
+            if not path.name.endswith(".d.ts")
+        }
+        self.assertIn("dist/control-ui/index.js", compiled_ui)
         self.assertEqual(
             actual,
             {
@@ -112,9 +138,9 @@ class RepositoryBoundaryTests(unittest.TestCase):
                 "README.md",
                 "assets/icon.png",
                 "index.js",
-                "dist/control-ui/index.js",
                 "dist/control-ui/index.css",
                 "dist/control-ui/logos.js",
+                *compiled_ui,
                 "openclaw.plugin.json",
                 "package.json",
             },

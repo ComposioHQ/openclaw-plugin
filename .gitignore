@@ -8,3 +8,4 @@ verification/
 node_modules/
 *.tgz
 /build/
+/dist/

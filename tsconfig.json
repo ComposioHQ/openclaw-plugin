@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.control-ui.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "rootDir": ".",
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "scripts/build-control-ui.ts",
+    "tests/control-ui.test.ts"
+  ]
+}

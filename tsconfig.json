@@ -8,6 +8,8 @@
   },
   "include": [
     "scripts/build-control-ui.ts",
-    "tests/control-ui.test.ts"
+    "scripts/toolkit-plugins.ts",
+    "tests/control-ui.test.ts",
+    "tests/toolkit-plugins.test.ts"
   ]
 }

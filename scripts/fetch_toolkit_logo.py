@@ -13,6 +13,7 @@ it in a container:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -23,7 +24,18 @@ from pathlib import Path
 
 from PIL import Image
 
-from toolkit_plugins import ICONS, load_catalog, logo_url
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CATALOG = REPO_ROOT / "toolkits" / "catalog.json"
+ICONS = REPO_ROOT / "toolkits" / "icons"
+LOGO_BASE_URL = "https://logos.composio.dev/api"
+
+
+def logo_url(slug: str) -> str:
+    return f"{LOGO_BASE_URL}/{slug}"
+
+
+def catalog_slugs() -> list[str]:
+    return [entry["slug"] for entry in json.loads(CATALOG.read_text(encoding="utf-8"))]
 
 ICON_SIZE = 512
 # The logo fills this square inside the icon, leaving a transparent margin.
@@ -137,7 +149,7 @@ def main() -> None:
     requested = parser.parse_args().slugs
     if not shutil.which("inkscape"):
         parser.error("missing dependency: inkscape")
-    cataloged = [toolkit.slug for toolkit in load_catalog()]
+    cataloged = catalog_slugs()
     unknown = sorted(set(requested) - set(cataloged))
     if unknown:
         parser.error(f"not in toolkits/catalog.json: {', '.join(unknown)}")

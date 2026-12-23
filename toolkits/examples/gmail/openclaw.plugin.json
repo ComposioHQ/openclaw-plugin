@@ -3,6 +3,9 @@
   "name": "Gmail (powered by Composio)",
   "version": "0.0.0",
   "description": "Gmail is Google’s email service, featuring spam protection, search functions, and seamless integration with other G Suite apps for productivity. Sign in with Composio to connect Gmail in OpenClaw.",
+  "homepage": "https://composio.dev/",
+  "privacyPolicyUrl": "https://composio.dev/privacy",
+  "termsOfServiceUrl": "https://composio.dev/terms",
   "categories": [
     "inbox-collaboration"
   ],

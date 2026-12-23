@@ -3,6 +3,9 @@
   "name": "Tavily (powered by Composio)",
   "version": "0.0.0",
   "description": "Tavily offers search and data retrieval solutions, helping teams quickly locate and filter relevant information from documents, databases, or web sources. Use Tavily in OpenClaw with Composio Instant, or connect your own account.",
+  "homepage": "https://composio.dev/",
+  "privacyPolicyUrl": "https://composio.dev/privacy",
+  "termsOfServiceUrl": "https://composio.dev/terms",
   "categories": [
     "research"
   ],
